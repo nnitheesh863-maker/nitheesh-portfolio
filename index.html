@@ -214,22 +214,36 @@
             }
             .cyber-center {
                 position: relative;
-                z-index: 2;
-                width: min(520px, 90vw);
+                z-index: 3;
+                width: min(560px, 92vw);
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 text-align: center;
-                padding: 2rem 1.5rem;
+                padding: 1.25rem 1.5rem;
+                perspective: 1200px;
+                transform-style: preserve-3d;
+                transition: transform 0.18s ease-out;
+            }
+            .cyber-3d-stage {
+                width: 100%;
+                height: 210px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 0.35rem;
+                pointer-events: none;
             }
             .cyber-emblem {
                 position: relative;
                 width: 132px;
                 height: 132px;
-                display: flex;
+                display: none;
                 align-items: center;
                 justify-content: center;
-                margin-bottom: 1.75rem;
+            }
+            .cyber-emblem.fallback-visible {
+                display: flex;
             }
             .cyber-ring {
                 position: absolute;
@@ -1536,26 +1550,54 @@
                 margin-bottom: 1.1rem;
             }
             .skill-cat-icon {
-                width: 32px;
-                height: 32px;
+                width: 34px;
+                height: 34px;
                 border-radius: 10px;
-                background: linear-gradient(
-                    135deg,
-                    rgba(0, 255, 163, 0.14),
-                    rgba(56, 189, 248, 0.14)
-                );
-                border: 1px solid rgba(0, 255, 163, 0.28);
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 0.9rem;
-                color: #00ffa3;
+                font-size: 0.95rem;
                 flex-shrink: 0;
-                box-shadow: 0 0 16px rgba(0, 255, 163, 0.12);
                 transition: transform 0.3s ease;
             }
+            .skill-cat-icon.cat-ai {
+                background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(236, 72, 153, 0.2));
+                border: 1px solid rgba(192, 132, 252, 0.42);
+                color: #e879f9;
+                box-shadow: 0 0 18px rgba(168, 85, 247, 0.22);
+            }
+            .skill-cat-icon.cat-lang {
+                background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(59, 130, 246, 0.22));
+                border: 1px solid rgba(250, 204, 21, 0.42);
+                color: #facc15;
+                box-shadow: 0 0 18px rgba(250, 204, 21, 0.2);
+            }
+            .skill-cat-icon.cat-fe {
+                background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.2));
+                border: 1px solid rgba(56, 189, 248, 0.42);
+                color: #38bdf8;
+                box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+            }
+            .skill-cat-icon.cat-be {
+                background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(20, 184, 166, 0.2));
+                border: 1px solid rgba(52, 211, 153, 0.42);
+                color: #34d399;
+                box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
+            }
+            .skill-cat-icon.cat-db {
+                background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(245, 158, 11, 0.2));
+                border: 1px solid rgba(74, 222, 128, 0.42);
+                color: #4ade80;
+                box-shadow: 0 0 18px rgba(34, 197, 94, 0.22);
+            }
+            .skill-cat-icon.cat-sec {
+                background: linear-gradient(135deg, rgba(0, 255, 163, 0.22), rgba(244, 63, 94, 0.2));
+                border: 1px solid rgba(0, 255, 163, 0.42);
+                color: #00ffa3;
+                box-shadow: 0 0 18px rgba(0, 255, 163, 0.22);
+            }
             .skill-card:hover .skill-cat-icon {
-                transform: scale(1.1) rotate(-5deg);
+                transform: scale(1.12) rotate(-6deg);
             }
             .skill-item {
                 margin-bottom: 0.95rem;
@@ -1578,28 +1620,34 @@
                 font-weight: 500;
                 color: #fff;
             }
+            .skill-icon-group {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.28rem;
+                flex-shrink: 0;
+            }
             .skill-icon {
                 width: 28px;
                 height: 28px;
                 border-radius: 8px;
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: var(--ic-bg, rgba(255, 255, 255, 0.06));
+                border: 1px solid var(--ic-bd, rgba(255, 255, 255, 0.14));
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 font-size: 1rem;
-                color: #e4e4e7;
+                color: var(--ic-fg, #fff);
                 flex-shrink: 0;
+                box-shadow: 0 2px 10px var(--ic-glow, rgba(0, 0, 0, 0.25));
                 transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
             }
             .skill-icon i.colored {
-                font-size: 1.05rem;
+                font-size: 1.08rem;
             }
             .skill-item:hover .skill-icon {
-                background: rgba(255, 255, 255, 0.11);
-                border-color: rgba(0, 255, 163, 0.38);
-                transform: scale(1.12) rotate(-4deg);
-                box-shadow: 0 4px 16px rgba(0, 255, 163, 0.16);
+                transform: scale(1.14) rotate(-4deg);
+                box-shadow: 0 4px 16px var(--ic-glow, rgba(0, 255, 163, 0.28));
+                filter: brightness(1.15);
             }
             .skill-pct {
                 font-size: 0.72rem;
@@ -1616,7 +1664,7 @@
                 height: 100%;
                 border-radius: 2px;
                 width: 0;
-                background: #fff;
+                background: linear-gradient(90deg, #00ffa3, #38bdf8);
                 transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
             }
             .skill-fill.animated {
@@ -2525,13 +2573,15 @@
                 <span id="cyberHexClock">AUTH: SHA-256 VERIFYING</span>
             </div>
             <div class="cyber-center">
-                <div class="cyber-emblem">
-                    <div class="cyber-ring r1"></div>
-                    <div class="cyber-ring r2"></div>
-                    <div class="cyber-ring r3"></div>
-                    <div class="cyber-radar"></div>
-                    <div class="cyber-core">
-                        <i class="fas fa-shield-halved"></i>
+                <div class="cyber-3d-stage" id="cyber3dStage">
+                    <div class="cyber-emblem" id="cyberEmblemFallback">
+                        <div class="cyber-ring r1"></div>
+                        <div class="cyber-ring r2"></div>
+                        <div class="cyber-ring r3"></div>
+                        <div class="cyber-radar"></div>
+                        <div class="cyber-core">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
                     </div>
                 </div>
                 <div class="cyber-tag">
@@ -2863,7 +2913,7 @@
                 <div class="skills-grid">
                     <div class="skill-card reveal reveal-d1">
                         <div class="skill-category">
-                            <span class="skill-cat-icon"
+                            <span class="skill-cat-icon cat-ai"
                                 ><i class="fas fa-brain"></i
                             ></span>
                             AI / ML &amp; Generative AI
@@ -2871,12 +2921,20 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="fas fa-diagram-project"
-                                            style="color: #00ffa3"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(168, 85, 247, 0.16);
+                                                --ic-bd: rgba(168, 85, 247, 0.4);
+                                                --ic-fg: #c084fc;
+                                                --ic-glow: rgba(168, 85, 247, 0.35);
+                                            "
+                                            ><i
+                                                class="fas fa-diagram-project"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     RAG, LLMs &amp; LangGraph</span
                                 >
                                 <span class="skill-pct">88%</span>
@@ -2888,12 +2946,20 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="fas fa-wand-magic-sparkles"
-                                            style="color: #38bdf8"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(56, 189, 248, 0.16);
+                                                --ic-bd: rgba(56, 189, 248, 0.4);
+                                                --ic-fg: #38bdf8;
+                                                --ic-glow: rgba(56, 189, 248, 0.35);
+                                            "
+                                            ><i
+                                                class="fas fa-wand-magic-sparkles"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     OpenAI API &amp; Prompt Eng.</span
                                 >
                                 <span class="skill-pct">90%</span>
@@ -2905,11 +2971,30 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-tensorflow-original colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(255, 111, 0, 0.16);
+                                                --ic-bd: rgba(255, 111, 0, 0.4);
+                                                --ic-glow: rgba(255, 111, 0, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-tensorflow-original colored"
+                                            ></i
+                                        ></span>
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(248, 153, 57, 0.16);
+                                                --ic-bd: rgba(52, 152, 219, 0.4);
+                                                --ic-glow: rgba(52, 152, 219, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-scikitlearn-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     TensorFlow / CNN / Scikit-learn</span
                                 >
                                 <span class="skill-pct">84%</span>
@@ -2921,7 +3006,7 @@
                     </div>
                     <div class="skill-card reveal reveal-d2">
                         <div class="skill-category">
-                            <span class="skill-cat-icon"
+                            <span class="skill-cat-icon cat-lang"
                                 ><i class="fas fa-code"></i
                             ></span>
                             Languages
@@ -2929,11 +3014,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-python-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(55, 118, 171, 0.18);
+                                                --ic-bd: rgba(255, 212, 59, 0.42);
+                                                --ic-glow: rgba(55, 118, 171, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-python-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     Python</span
                                 >
                                 <span class="skill-pct">88%</span>
@@ -2945,11 +3038,30 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-typescript-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(247, 223, 30, 0.16);
+                                                --ic-bd: rgba(247, 223, 30, 0.42);
+                                                --ic-glow: rgba(247, 223, 30, 0.32);
+                                            "
+                                            ><i
+                                                class="devicon-javascript-plain colored"
+                                            ></i
+                                        ></span>
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(49, 120, 198, 0.18);
+                                                --ic-bd: rgba(49, 120, 198, 0.45);
+                                                --ic-glow: rgba(49, 120, 198, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-typescript-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     JavaScript / TypeScript</span
                                 >
                                 <span class="skill-pct">90%</span>
@@ -2961,11 +3073,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-java-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(234, 45, 46, 0.16);
+                                                --ic-bd: rgba(234, 45, 46, 0.4);
+                                                --ic-glow: rgba(234, 45, 46, 0.32);
+                                            "
+                                            ><i
+                                                class="devicon-java-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     Java (OOPS &amp; DSA)</span
                                 >
                                 <span class="skill-pct">82%</span>
@@ -2977,7 +3097,7 @@
                     </div>
                     <div class="skill-card reveal reveal-d3">
                         <div class="skill-category">
-                            <span class="skill-cat-icon"
+                            <span class="skill-cat-icon cat-fe"
                                 ><i class="fas fa-palette"></i
                             ></span>
                             Frontend
@@ -2985,11 +3105,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-react-original colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(97, 218, 251, 0.16);
+                                                --ic-bd: rgba(97, 218, 251, 0.42);
+                                                --ic-glow: rgba(97, 218, 251, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-react-original colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     React.js</span
                                 >
                                 <span class="skill-pct">90%</span>
@@ -3001,11 +3129,30 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-html5-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(227, 79, 38, 0.16);
+                                                --ic-bd: rgba(227, 79, 38, 0.42);
+                                                --ic-glow: rgba(227, 79, 38, 0.32);
+                                            "
+                                            ><i
+                                                class="devicon-html5-plain colored"
+                                            ></i
+                                        ></span>
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(21, 114, 182, 0.18);
+                                                --ic-bd: rgba(21, 114, 182, 0.45);
+                                                --ic-glow: rgba(21, 114, 182, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-css3-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     HTML5 / CSS3 / JS</span
                                 >
                                 <span class="skill-pct">92%</span>
@@ -3017,11 +3164,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-tailwindcss-original colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(56, 189, 248, 0.16);
+                                                --ic-bd: rgba(56, 189, 248, 0.42);
+                                                --ic-glow: rgba(56, 189, 248, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-tailwindcss-original colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     Tailwind CSS</span
                                 >
                                 <span class="skill-pct">88%</span>
@@ -3033,7 +3188,7 @@
                     </div>
                     <div class="skill-card reveal reveal-d4">
                         <div class="skill-category">
-                            <span class="skill-cat-icon"
+                            <span class="skill-cat-icon cat-be"
                                 ><i class="fas fa-server"></i
                             ></span>
                             Backend &amp; Code Intel
@@ -3041,11 +3196,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-fastapi-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(0, 150, 136, 0.18);
+                                                --ic-bd: rgba(0, 150, 136, 0.45);
+                                                --ic-glow: rgba(0, 150, 136, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-fastapi-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     FastAPI / REST APIs</span
                                 >
                                 <span class="skill-pct">86%</span>
@@ -3057,11 +3220,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-nodejs-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(104, 160, 99, 0.18);
+                                                --ic-bd: rgba(104, 160, 99, 0.45);
+                                                --ic-glow: rgba(104, 160, 99, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-nodejs-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     Node.js / Express.js</span
                                 >
                                 <span class="skill-pct">88%</span>
@@ -3073,12 +3244,18 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="fas fa-sitemap"
-                                            style="color: #a855f7"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(168, 85, 247, 0.16);
+                                                --ic-bd: rgba(168, 85, 247, 0.42);
+                                                --ic-fg: #c084fc;
+                                                --ic-glow: rgba(168, 85, 247, 0.35);
+                                            "
+                                            ><i class="fas fa-sitemap"></i
+                                        ></span>
+                                    </span>
                                     Tree-sitter / AST / Graphs</span
                                 >
                                 <span class="skill-pct">80%</span>
@@ -3090,7 +3267,7 @@
                     </div>
                     <div class="skill-card reveal reveal-d5">
                         <div class="skill-category">
-                            <span class="skill-cat-icon"
+                            <span class="skill-cat-icon cat-db"
                                 ><i class="fas fa-database"></i
                             ></span>
                             Databases &amp; Retrieval
@@ -3098,11 +3275,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-mongodb-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(71, 162, 72, 0.18);
+                                                --ic-bd: rgba(71, 162, 72, 0.45);
+                                                --ic-glow: rgba(71, 162, 72, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-mongodb-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     MongoDB &amp; Atlas Vector Search</span
                                 >
                                 <span class="skill-pct">88%</span>
@@ -3114,11 +3299,19 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-postgresql-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(51, 103, 145, 0.2);
+                                                --ic-bd: rgba(56, 189, 248, 0.42);
+                                                --ic-glow: rgba(56, 189, 248, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-postgresql-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     SQL / PostgreSQL</span
                                 >
                                 <span class="skill-pct">84%</span>
@@ -3130,12 +3323,20 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="fas fa-magnifying-glass"
-                                            style="color: #fbbf24"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(251, 191, 36, 0.16);
+                                                --ic-bd: rgba(251, 191, 36, 0.42);
+                                                --ic-fg: #fbbf24;
+                                                --ic-glow: rgba(251, 191, 36, 0.35);
+                                            "
+                                            ><i
+                                                class="fas fa-magnifying-glass"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     Embeddings &amp; Hybrid Search</span
                                 >
                                 <span class="skill-pct">82%</span>
@@ -3147,7 +3348,7 @@
                     </div>
                     <div class="skill-card reveal reveal-d6">
                         <div class="skill-category">
-                            <span class="skill-cat-icon"
+                            <span class="skill-cat-icon cat-sec"
                                 ><i class="fas fa-shield-halved"></i
                             ></span>
                             Security, Tools &amp; Deploy
@@ -3155,12 +3356,18 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="fas fa-lock"
-                                            style="color: #00ffa3"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(0, 255, 163, 0.14);
+                                                --ic-bd: rgba(0, 255, 163, 0.42);
+                                                --ic-fg: #00ffa3;
+                                                --ic-glow: rgba(0, 255, 163, 0.35);
+                                            "
+                                            ><i class="fas fa-lock"></i
+                                        ></span>
+                                    </span>
                                     JWT / OAuth / RBAC Security</span
                                 >
                                 <span class="skill-pct">85%</span>
@@ -3172,11 +3379,30 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-git-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(240, 80, 50, 0.16);
+                                                --ic-bd: rgba(240, 80, 50, 0.42);
+                                                --ic-glow: rgba(240, 80, 50, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-git-plain colored"
+                                            ></i
+                                        ></span>
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(255, 108, 55, 0.16);
+                                                --ic-bd: rgba(255, 108, 55, 0.42);
+                                                --ic-glow: rgba(255, 108, 55, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-postman-plain colored"
+                                            ></i
+                                        ></span>
+                                    </span>
                                     Git / GitHub / Postman / JSON</span
                                 >
                                 <span class="skill-pct">90%</span>
@@ -3188,11 +3414,29 @@
                         <div class="skill-item">
                             <div class="skill-head">
                                 <span class="skill-name"
-                                    ><span class="skill-icon"
-                                        ><i
-                                            class="devicon-docker-plain colored"
-                                        ></i
-                                    ></span>
+                                    ><span class="skill-icon-group">
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(36, 150, 237, 0.18);
+                                                --ic-bd: rgba(36, 150, 237, 0.45);
+                                                --ic-glow: rgba(36, 150, 237, 0.35);
+                                            "
+                                            ><i
+                                                class="devicon-docker-plain colored"
+                                            ></i
+                                        ></span>
+                                        <span
+                                            class="skill-icon"
+                                            style="
+                                                --ic-bg: rgba(255, 255, 255, 0.1);
+                                                --ic-bd: rgba(255, 255, 255, 0.25);
+                                                --ic-fg: #fff;
+                                                --ic-glow: rgba(255, 255, 255, 0.2);
+                                            "
+                                            ><i class="fas fa-cloud-arrow-up"></i
+                                        ></span>
+                                    </span>
                                     Docker / Vercel / Render</span
                                 >
                                 <span class="skill-pct">82%</span>
@@ -4603,6 +4847,23 @@
                                 </div>
                             </div></a
                         >
+                        <button
+                            type="button"
+                            class="contact-link"
+                            data-open-resume
+                            style="text-align: left; width: 100%"
+                            ><div class="contact-link-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div>
+                                <div class="contact-link-label">
+                                    View Online
+                                </div>
+                                <div class="contact-link-val">
+                                    Show Resume in Webpage
+                                </div>
+                            </div></button
+                        >
                         <a
                             href="Nitheesh_Kumar_S_Resume.pdf"
                             download="Nitheesh_Kumar_S_Resume.pdf"
@@ -4690,6 +4951,13 @@
                     class="icon-btn"
                     ><i class="fab fa-linkedin-in"></i
                 ></a>
+                <button
+                    type="button"
+                    class="icon-btn"
+                    data-open-resume
+                    title="Show Resume"
+                    ><i class="fas fa-eye"></i
+                ></button>
                 <a
                     href="Nitheesh_Kumar_S_Resume.pdf"
                     download="Nitheesh_Kumar_S_Resume.pdf"
@@ -4704,12 +4972,289 @@
             </p>
         </footer>
 
+        <!-- ===== RESUME VIEWER MODAL ===== -->
+        <div
+            id="resumeModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resumeModalTitle"
+        >
+            <div class="resume-dialog">
+                <div class="resume-toolbar">
+                    <div class="resume-toolbar-left">
+                        <span
+                            class="resume-toolbar-title"
+                            id="resumeModalTitle"
+                            ><i
+                                class="fas fa-file-pdf"
+                                style="color: #00ffa3; margin-right: 0.4rem"
+                            ></i>
+                            Nitheesh Kumar S &mdash; Resume</span
+                        >
+                        <div class="resume-tabs">
+                            <button
+                                type="button"
+                                class="resume-tab active"
+                                data-resume-tab="pdf"
+                            >
+                                PDF Preview
+                            </button>
+                            <button
+                                type="button"
+                                class="resume-tab"
+                                data-resume-tab="formatted"
+                            >
+                                Formatted View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="resume-toolbar-actions">
+                        <a
+                            href="Nitheesh_Kumar_S_Resume.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="nav-btn"
+                            ><i class="fas fa-external-link-alt"></i> Open
+                            Tab</a
+                        >
+                        <a
+                            href="Nitheesh_Kumar_S_Resume.pdf"
+                            download="Nitheesh_Kumar_S_Resume.pdf"
+                            class="nav-btn primary"
+                            ><i class="fas fa-download"></i> Download PDF</a
+                        >
+                        <button
+                            type="button"
+                            class="nav-btn"
+                            id="resumeCloseBtn"
+                            aria-label="Close Resume"
+                        >
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="resume-body">
+                    <iframe
+                        id="resumePdfFrame"
+                        class="resume-frame"
+                        src="Nitheesh_Kumar_S_Resume.pdf#view=FitH"
+                        title="Nitheesh Kumar S Resume PDF"
+                    ></iframe>
+                    <div class="resume-sheet-wrap" id="resumeFormattedSheet">
+                        <div class="resume-sheet">
+                            <div class="rs-head">
+                                <h2>NITHEESH KUMAR S</h2>
+                                <div class="rs-meta">
+                                    +91 8248769464 &bull;
+                                    nnitheesh863@gmail.com &bull; LinkedIn:
+                                    nitheeshkumar-dev &bull; GitHub:
+                                    nnitheesh863-maker
+                                </div>
+                            </div>
+                            <div class="rs-sec">
+                                <h3>Professional Summary</h3>
+                                <p>
+                                    AI-focused Full Stack Developer with
+                                    hands-on experience building AI-integrated
+                                    applications using Python, OpenAI API,
+                                    TensorFlow, Node.js, React, and MongoDB.
+                                    Skilled in designing REST APIs and
+                                    database-backed backend systems, and in
+                                    applying machine learning and data analytics
+                                    to real-world problems. Eager to grow into
+                                    LLM and AI-agent engineering, with a proven
+                                    ability to deliver production-ready software
+                                    through structured, collaborative
+                                    development.
+                                </p>
+                            </div>
+                            <div class="rs-sec">
+                                <h3>Technical Skills</h3>
+                                <ul>
+                                    <li>
+                                        <strong>Programming Languages:</strong>
+                                        Python, Java, JavaScript
+                                    </li>
+                                    <li>
+                                        <strong
+                                            >AI/ML &amp; Generative AI:</strong
+                                        >
+                                        Machine Learning, TensorFlow, CNN,
+                                        Scikit-learn, Data Analysis, OpenAI API
+                                        Integration, LLM Fundamentals, Prompt
+                                        Engineering
+                                    </li>
+                                    <li>
+                                        <strong>Backend Technologies:</strong>
+                                        Python, Node.js, Express.js, REST API
+                                        Design
+                                    </li>
+                                    <li>
+                                        <strong>Frontend Technologies:</strong>
+                                        React.js, HTML5, CSS3, JavaScript
+                                    </li>
+                                    <li>
+                                        <strong>Databases:</strong> SQL, MongoDB
+                                    </li>
+                                    <li>
+                                        <strong>Tools &amp; Concepts:</strong>
+                                        OOPS, Data Structures &amp; Algorithms,
+                                        Git/GitHub, Postman, VS Code, JSON
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="rs-sec">
+                                <h3>Projects</h3>
+                                <div class="rs-item-title">
+                                    <span>Crop Disease Detection System</span>
+                                    <span>Jan 2025 &ndash; Apr 2025</span>
+                                </div>
+                                <div class="rs-item-sub">
+                                    Tech Stack: MongoDB, Express.js, React.js,
+                                    Node.js, TensorFlow, CNN
+                                </div>
+                                <ul>
+                                    <li>
+                                        Engineered an AI-based crop disease
+                                        detection system using CNN models,
+                                        serving real-time predictions and
+                                        treatment suggestions to farmers through
+                                        backend APIs.
+                                    </li>
+                                    <li>
+                                        Developed a responsive React.js
+                                        interface and Node.js/Express.js backend
+                                        to integrate the CNN model and deliver
+                                        predictions to users.
+                                    </li>
+                                    <li>
+                                        Implemented user history tracking to
+                                        safeguard application data and support
+                                        data-driven agricultural
+                                        decision-making.
+                                    </li>
+                                </ul>
+                                <div class="rs-item-title">
+                                    <span
+                                        >AssetFlow &ndash; Enterprise Asset
+                                        &amp; Resource Management System</span
+                                    >
+                                    <span>Jun 2025 &ndash; Aug 2025</span>
+                                </div>
+                                <div class="rs-item-sub">
+                                    Tech Stack: MongoDB, Express.js, React.js,
+                                    Node.js, Tailwind CSS, JWT
+                                </div>
+                                <ul>
+                                    <li>
+                                        Built a full-stack asset management
+                                        platform with JWT authentication and
+                                        role-based dashboards for Admin,
+                                        Manager, and Employee users.
+                                    </li>
+                                    <li>
+                                        Implemented asset tracking, employee
+                                        assignment and return history,
+                                        maintenance scheduling, and request
+                                        approval workflows to reduce asset loss
+                                        and manual effort.
+                                    </li>
+                                    <li>
+                                        Designed REST APIs with MongoDB and
+                                        Mongoose, and added Recharts-based
+                                        reports on asset status, department
+                                        usage, and maintenance costs.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="rs-sec">
+                                <h3>Internship</h3>
+                                <div class="rs-item-title">
+                                    <span
+                                        >Full Stack Web Development Intern |
+                                        Prime Vector Private Limited</span
+                                    >
+                                    <span>Jun 2026 &ndash; Jul 2026</span>
+                                </div>
+                                <ul>
+                                    <li>
+                                        Developed responsive, user-friendly web
+                                        applications using full-stack
+                                        development technologies.
+                                    </li>
+                                    <li>
+                                        Contributed to both frontend and backend
+                                        development, including API integration,
+                                        to deliver dynamic, scalable
+                                        applications.
+                                    </li>
+                                    <li>
+                                        Strengthened problem-solving, debugging,
+                                        and teamwork skills through hands-on
+                                        production-level project experience.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="rs-sec">
+                                <h3>Achievements &amp; Certifications</h3>
+                                <ul>
+                                    <li>Hackathon Finalist 2026</li>
+                                    <li>
+                                        Participated in the Odoo Hackathon Final
+                                        Round, Gujarat
+                                    </li>
+                                    <li>AIWS Startathon Participant</li>
+                                    <li>
+                                        Women's Startup Hackathon Participant
+                                    </li>
+                                    <li>
+                                        HackerRank Certified &ndash; Problem
+                                        Solving and Java (Basic)
+                                    </li>
+                                    <li>Deloitte Data Analyst Certification</li>
+                                    <li>
+                                        Asia Book of Records Certification
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="rs-sec" style="margin-bottom: 0">
+                                <h3>Education</h3>
+                                <div class="rs-item-title">
+                                    <span
+                                        >B.Sc Computer Science with Data
+                                        Analytics &mdash; KPR College of Arts,
+                                        Science and Research</span
+                                    >
+                                    <span>2024 &ndash; 2026 | CGPA: 7.4</span>
+                                </div>
+                                <div class="rs-item-title">
+                                    <span
+                                        >HSC &mdash; Saratha Matric Hr Secondary
+                                        School</span
+                                    >
+                                    <span
+                                        >2022 &ndash; 2024 | Percentage:
+                                        89.67%</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
         <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
         <script>
             // === CYBERSECURITY PRELOADER ===
             (() => {
                 const preloader = document.getElementById("cyberPreloader");
                 const matrixCanvas = document.getElementById("cyberMatrix");
+                const threeCanvas = document.getElementById("cyber3dCanvas");
+                const cyberCenter = preloader
+                    ? preloader.querySelector(".cyber-center")
+                    : null;
                 const titleEl = document.getElementById("cyberTitle");
                 const fillEl = document.getElementById("cyberFill");
                 const pctEl = document.getElementById("cyberPct");
@@ -4724,7 +5269,313 @@
 
                 let dismissed = false;
                 let matrixRaf = null;
+                let threeRaf = null;
+                let threeRenderer = null;
                 document.body.style.overflow = "hidden";
+
+                // 3D WebGL Realistic Cybersecurity NK Logo Model (Three.js)
+                const fallbackEmblem = document.getElementById("cyberEmblemFallback");
+                let threeActive = false;
+                if (threeCanvas && typeof THREE !== "undefined") {
+                    try {
+                        const scene = new THREE.Scene();
+                        scene.fog = new THREE.FogExp2(0x050608, 0.068);
+                        const camera = new THREE.PerspectiveCamera(
+                            50,
+                            window.innerWidth / window.innerHeight,
+                            0.1,
+                            100,
+                        );
+                        camera.position.set(0, 0.25, 8.2);
+
+                        threeRenderer = new THREE.WebGLRenderer({
+                            canvas: threeCanvas,
+                            alpha: true,
+                            antialias: true,
+                        });
+                        threeRenderer.setSize(
+                            window.innerWidth,
+                            window.innerHeight,
+                        );
+                        threeRenderer.setPixelRatio(
+                            Math.min(window.devicePixelRatio || 1, 2),
+                        );
+
+                        // Dynamic 3-point + orbiting cyber lighting
+                        scene.add(new THREE.AmbientLight(0x16302b, 1.8));
+                        const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+                        dirLight.position.set(3, 6, 8);
+                        scene.add(dirLight);
+                        const keyLight = new THREE.PointLight(0x00ffa3, 4.2, 26);
+                        keyLight.position.set(4, 3, 5);
+                        scene.add(keyLight);
+                        const rimLight = new THREE.PointLight(0x38bdf8, 3.6, 26);
+                        rimLight.position.set(-4.5, -2.5, 4);
+                        scene.add(rimLight);
+                        const accentLight = new THREE.PointLight(0xa855f7, 2.8, 22);
+                        accentLight.position.set(0, 4.5, -3);
+                        scene.add(accentLight);
+
+                        // Cyber perspective floor grid
+                        const grid = new THREE.GridHelper(32, 32, 0x00ffa3, 0x0c2420);
+                        grid.position.y = -3.4;
+                        grid.material.transparent = true;
+                        grid.material.opacity = 0.25;
+                        scene.add(grid);
+
+                        // Main 3D Logo Assembly positioned cleanly in upper-center viewport
+                        const rootGroup = new THREE.Group();
+                        rootGroup.position.set(0, 1.38, 0);
+                        scene.add(rootGroup);
+
+                        // Helper to extrude 3D beveled logo shapes
+                        const extrudeOpts = {
+                            depth: 0.34,
+                            bevelEnabled: true,
+                            bevelThickness: 0.05,
+                            bevelSize: 0.04,
+                            bevelSegments: 4,
+                        };
+
+                        // 3D "N" shape
+                        const nShape = new THREE.Shape();
+                        nShape.moveTo(-0.96, -0.58);
+                        nShape.lineTo(-0.96, 0.58);
+                        nShape.lineTo(-0.68, 0.58);
+                        nShape.lineTo(-0.26, -0.14);
+                        nShape.lineTo(-0.26, 0.58);
+                        nShape.lineTo(-0.04, 0.58);
+                        nShape.lineTo(-0.04, -0.58);
+                        nShape.lineTo(-0.32, -0.58);
+                        nShape.lineTo(-0.74, 0.14);
+                        nShape.lineTo(-0.74, -0.58);
+                        nShape.closePath();
+
+                        // 3D "K" shape
+                        const kShape = new THREE.Shape();
+                        kShape.moveTo(0.14, -0.58);
+                        kShape.lineTo(0.14, 0.58);
+                        kShape.lineTo(0.38, 0.58);
+                        kShape.lineTo(0.38, 0.1);
+                        kShape.lineTo(0.76, 0.58);
+                        kShape.lineTo(1.04, 0.58);
+                        kShape.lineTo(0.58, 0.02);
+                        kShape.lineTo(1.06, -0.58);
+                        kShape.lineTo(0.76, -0.58);
+                        kShape.lineTo(0.38, -0.08);
+                        kShape.lineTo(0.38, -0.58);
+                        kShape.closePath();
+
+                        const logoMetalMat = new THREE.MeshStandardMaterial({
+                            color: 0xe2e8f0,
+                            metalness: 0.92,
+                            roughness: 0.14,
+                            emissive: 0x004b38,
+                            emissiveIntensity: 0.45,
+                        });
+                        const logoWireMat = new THREE.MeshBasicMaterial({
+                            color: 0x00ffa3,
+                            wireframe: true,
+                            transparent: true,
+                            opacity: 0.22,
+                        });
+
+                        const logoGroup = new THREE.Group();
+                        [nShape, kShape].forEach((shape) => {
+                            const geo = new THREE.ExtrudeGeometry(shape, extrudeOpts);
+                            geo.translate(0, 0, -0.17);
+                            const solid = new THREE.Mesh(geo, logoMetalMat);
+                            const wire = new THREE.Mesh(geo, logoWireMat);
+                            wire.scale.setScalar(1.015);
+                            logoGroup.add(solid);
+                            logoGroup.add(wire);
+                        });
+                        rootGroup.add(logoGroup);
+
+                        // 3D Extruded Hexagonal Cyber Shield Frame around NK
+                        const hexOuter = new THREE.Shape();
+                        const hexInner = new THREE.Path();
+                        const outerR = 1.62;
+                        const innerR = 1.38;
+                        for (let i = 0; i < 6; i++) {
+                            const ang = (Math.PI / 3) * i - Math.PI / 6;
+                            const ox = Math.cos(ang) * outerR;
+                            const oy = Math.sin(ang) * outerR;
+                            const ix = Math.cos(ang) * innerR;
+                            const iy = Math.sin(ang) * innerR;
+                            if (i === 0) {
+                                hexOuter.moveTo(ox, oy);
+                                hexInner.moveTo(ix, iy);
+                            } else {
+                                hexOuter.lineTo(ox, oy);
+                                hexInner.lineTo(ix, iy);
+                            }
+                        }
+                        hexOuter.closePath();
+                        hexInner.closePath();
+                        hexOuter.holes.push(hexInner);
+
+                        const shieldGeo = new THREE.ExtrudeGeometry(hexOuter, {
+                            depth: 0.22,
+                            bevelEnabled: true,
+                            bevelThickness: 0.04,
+                            bevelSize: 0.03,
+                            bevelSegments: 3,
+                        });
+                        shieldGeo.translate(0, 0, -0.11);
+                        const shieldMat = new THREE.MeshStandardMaterial({
+                            color: 0x0f172a,
+                            metalness: 0.88,
+                            roughness: 0.18,
+                            emissive: 0x00ffa3,
+                            emissiveIntensity: 0.28,
+                        });
+                        const shieldMesh = new THREE.Mesh(shieldGeo, shieldMat);
+                        const shieldWire = new THREE.Mesh(
+                            shieldGeo,
+                            new THREE.MeshBasicMaterial({
+                                color: 0x38bdf8,
+                                wireframe: true,
+                                transparent: true,
+                                opacity: 0.25,
+                            }),
+                        );
+                        rootGroup.add(shieldMesh);
+                        rootGroup.add(shieldWire);
+
+                        // 3 Gyroscopic 3D Orbital Rings + 6 Glowing Satellite Crystals
+                        const ringConfigs = [
+                            { r: 2.05, tube: 0.024, color: 0x00ffa3, rx: 1.1, ry: 0.4, speed: 0.022 },
+                            { r: 2.38, tube: 0.02, color: 0x38bdf8, rx: -0.9, ry: 1.0, speed: -0.018 },
+                            { r: 2.68, tube: 0.016, color: 0xa855f7, rx: 0.45, ry: -1.1, speed: 0.014 },
+                        ];
+                        const gyroRings = [];
+                        ringConfigs.forEach((cfg, idx) => {
+                            const rg = new THREE.Group();
+                            rg.rotation.set(cfg.rx, cfg.ry, 0);
+                            const rMesh = new THREE.Mesh(
+                                new THREE.TorusGeometry(cfg.r, cfg.tube, 16, 120),
+                                new THREE.MeshBasicMaterial({
+                                    color: cfg.color,
+                                    transparent: true,
+                                    opacity: 0.68,
+                                }),
+                            );
+                            rg.add(rMesh);
+
+                            // Orbiting crystal satellites
+                            for (let s = 0; s < 2; s++) {
+                                const sat = new THREE.Mesh(
+                                    new THREE.OctahedronGeometry(0.085, 0),
+                                    new THREE.MeshBasicMaterial({ color: cfg.color }),
+                                );
+                                const angle = s * Math.PI + idx;
+                                sat.position.set(
+                                    Math.cos(angle) * cfg.r,
+                                    Math.sin(angle) * cfg.r,
+                                    0,
+                                );
+                                rg.add(sat);
+                            }
+                            rootGroup.add(rg);
+                            gyroRings.push({ group: rg, speed: cfg.speed });
+                        });
+
+                        // 650-particle swirling 3D cyber vortex
+                        const pCount = 650;
+                        const pPos = new Float32Array(pCount * 3);
+                        const pCol = new Float32Array(pCount * 3);
+                        const palette = [
+                            new THREE.Color(0x00ffa3),
+                            new THREE.Color(0x38bdf8),
+                            new THREE.Color(0xa855f7),
+                        ];
+                        for (let i = 0; i < pCount; i++) {
+                            const r = 3.2 + Math.random() * 7.5;
+                            const theta = Math.random() * Math.PI * 2;
+                            const phi = Math.acos(2 * Math.random() - 1);
+                            pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                            pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                            pPos[i * 3 + 2] = r * Math.cos(phi);
+                            const c = palette[i % palette.length];
+                            pCol[i * 3] = c.r;
+                            pCol[i * 3 + 1] = c.g;
+                            pCol[i * 3 + 2] = c.b;
+                        }
+                        const pGeo = new THREE.BufferGeometry();
+                        pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+                        pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
+                        const pMat = new THREE.PointsMaterial({
+                            size: 0.065,
+                            vertexColors: true,
+                            transparent: true,
+                            opacity: 0.85,
+                        });
+                        const pCloud = new THREE.Points(pGeo, pMat);
+                        scene.add(pCloud);
+
+                        let targetX = 0,
+                            targetY = 0;
+                        const onPreloaderMove = (e) => {
+                            if (dismissed) return;
+                            targetX = (e.clientX / window.innerWidth - 0.5) * 1.1;
+                            targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
+                            if (cyberCenter) {
+                                cyberCenter.style.transform = `rotateY(${targetX * 6}deg) rotateX(${-targetY * 6}deg)`;
+                            }
+                        };
+                        window.addEventListener("mousemove", onPreloaderMove);
+
+                        const onThreeResize = () => {
+                            if (dismissed || !threeRenderer) return;
+                            camera.aspect = window.innerWidth / window.innerHeight;
+                            camera.updateProjectionMatrix();
+                            threeRenderer.setSize(
+                                window.innerWidth,
+                                window.innerHeight,
+                            );
+                        };
+                        window.addEventListener("resize", onThreeResize);
+
+                        let tClock = 0;
+                        const animate3D = () => {
+                            if (dismissed) return;
+                            tClock += 0.025;
+                            // Smooth 3D NK Logo oscillation + full 360 rotation
+                            logoGroup.rotation.y = Math.sin(tClock * 0.9) * 0.55 + tClock * 0.65;
+                            logoGroup.rotation.x = Math.sin(tClock * 0.7) * 0.14;
+                            shieldMesh.rotation.y = -Math.sin(tClock * 0.6) * 0.35;
+                            shieldWire.rotation.y = shieldMesh.rotation.y;
+                            rootGroup.position.y = 1.38 + Math.sin(tClock * 1.5) * 0.08;
+
+                            gyroRings.forEach((gr) => {
+                                gr.group.rotation.z += gr.speed;
+                                gr.group.rotation.x += gr.speed * 0.35;
+                            });
+
+                            keyLight.position.x = Math.cos(tClock * 1.4) * 5;
+                            keyLight.position.z = Math.sin(tClock * 1.4) * 5;
+                            rimLight.position.x = Math.cos(tClock * 1.1 + 2) * 5;
+                            pCloud.rotation.y += 0.0035;
+                            pCloud.rotation.x += 0.001;
+
+                            camera.position.x +=
+                                (targetX * 1.5 - camera.position.x) * 0.07;
+                            camera.position.y +=
+                                (0.25 - targetY * 1.1 - camera.position.y) * 0.07;
+                            camera.lookAt(0, 0.7, 0);
+                            threeRenderer.render(scene, camera);
+                            threeRaf = requestAnimationFrame(animate3D);
+                        };
+                        threeRaf = requestAnimationFrame(animate3D);
+                        threeActive = true;
+                    } catch (err) {
+                        threeActive = false;
+                    }
+                }
+                if (!threeActive && fallbackEmblem) {
+                    fallbackEmblem.classList.add("fallback-visible");
+                }
 
                 // Matrix cyber rain
                 if (matrixCanvas) {
@@ -4828,6 +5679,8 @@
                     clearInterval(progressTimer);
                     clearInterval(scrambleTimer);
                     if (matrixRaf) cancelAnimationFrame(matrixRaf);
+                    if (threeRaf) cancelAnimationFrame(threeRaf);
+                    if (threeRenderer) threeRenderer.dispose();
                     if (fillEl) fillEl.style.width = "100%";
                     if (pctEl) pctEl.textContent = "100%";
                     if (hexClockEl)
@@ -4875,6 +5728,152 @@
 
                 // Guaranteed failsafe so loading can never stall
                 setTimeout(dismissPreloader, 3200);
+            })();
+
+            // === 3D GLASS MENU BAR (SLIDING PILL, SCROLL SPY, PROGRESS, DRAWER) ===
+            (() => {
+                const nav = document.getElementById("mainNav");
+                const navLinks = Array.from(
+                    document.querySelectorAll("#navLinks a"),
+                );
+                const navPill = document.getElementById("navPillBg");
+                const navProgress = document.getElementById("navProgress");
+                const burger = document.getElementById("navBurger");
+                const drawer = document.getElementById("mobileDrawer");
+                const drawerClose = document.getElementById("drawerClose");
+                const sections = Array.from(
+                    document.querySelectorAll("section[id]"),
+                );
+
+                function movePill(el) {
+                    if (!navPill || !el) return;
+                    navPill.style.opacity = "1";
+                    navPill.style.width = el.offsetWidth + "px";
+                    navPill.style.transform = `translateX(${el.offsetLeft - 4}px)`;
+                }
+
+                navLinks.forEach((link) => {
+                    link.addEventListener("mouseenter", () => movePill(link));
+                });
+
+                const linksWrap = document.getElementById("navLinks");
+                if (linksWrap) {
+                    linksWrap.addEventListener("mouseleave", () => {
+                        const active = linksWrap.querySelector("a.active");
+                        if (active) movePill(active);
+                        else if (navPill) navPill.style.opacity = "0";
+                    });
+                }
+
+                const updateNavOnScroll = () => {
+                    const y = window.scrollY;
+                    if (nav) nav.classList.toggle("scrolled", y > 40);
+                    const maxH =
+                        document.documentElement.scrollHeight -
+                        window.innerHeight;
+                    if (navProgress && maxH > 0) {
+                        navProgress.style.width =
+                            Math.min(100, (y / maxH) * 100) + "%";
+                    }
+                    let currentId = "";
+                    sections.forEach((sec) => {
+                        if (y >= sec.offsetTop - 220) {
+                            currentId = sec.getAttribute("id");
+                        }
+                    });
+                    navLinks.forEach((a) => {
+                        const isActive =
+                            a.getAttribute("href") === "#" + currentId;
+                        a.classList.toggle("active", isActive);
+                        if (isActive) movePill(a);
+                    });
+                };
+
+                window.addEventListener("scroll", updateNavOnScroll, {
+                    passive: true,
+                });
+                window.addEventListener("resize", updateNavOnScroll);
+                updateNavOnScroll();
+
+                if (burger && drawer) {
+                    burger.addEventListener("click", () => {
+                        drawer.classList.add("open");
+                        drawer.setAttribute("aria-hidden", "false");
+                    });
+                }
+                if (drawerClose && drawer) {
+                    drawerClose.addEventListener("click", () => {
+                        drawer.classList.remove("open");
+                        drawer.setAttribute("aria-hidden", "true");
+                    });
+                }
+                if (drawer) {
+                    drawer
+                        .querySelectorAll("a, button.drawer-action")
+                        .forEach((item) => {
+                            item.addEventListener("click", () => {
+                                drawer.classList.remove("open");
+                                drawer.setAttribute("aria-hidden", "true");
+                            });
+                        });
+                }
+            })();
+
+            // === RESUME VIEWER MODAL ===
+            (() => {
+                const modal = document.getElementById("resumeModal");
+                const closeBtn = document.getElementById("resumeCloseBtn");
+                const tabs = document.querySelectorAll("[data-resume-tab]");
+                const pdfFrame = document.getElementById("resumePdfFrame");
+                const formattedSheet = document.getElementById(
+                    "resumeFormattedSheet",
+                );
+
+                if (!modal) return;
+
+                const openModal = () => {
+                    modal.classList.add("open");
+                    document.body.style.overflow = "hidden";
+                };
+                const closeModal = () => {
+                    modal.classList.remove("open");
+                    document.body.style.overflow = "";
+                };
+
+                document
+                    .querySelectorAll("[data-open-resume]")
+                    .forEach((btn) =>
+                        btn.addEventListener("click", openModal),
+                    );
+                if (closeBtn) closeBtn.addEventListener("click", closeModal);
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) closeModal();
+                });
+                document.addEventListener("keydown", (e) => {
+                    if (
+                        e.key === "Escape" &&
+                        modal.classList.contains("open")
+                    ) {
+                        closeModal();
+                    }
+                });
+
+                tabs.forEach((tab) => {
+                    tab.addEventListener("click", () => {
+                        tabs.forEach((t) => t.classList.remove("active"));
+                        tab.classList.add("active");
+                        const mode = tab.getAttribute("data-resume-tab");
+                        if (mode === "formatted") {
+                            if (pdfFrame) pdfFrame.classList.add("hidden");
+                            if (formattedSheet)
+                                formattedSheet.classList.add("active");
+                        } else {
+                            if (pdfFrame) pdfFrame.classList.remove("hidden");
+                            if (formattedSheet)
+                                formattedSheet.classList.remove("active");
+                        }
+                    });
+                });
             })();
 
             // === LENIS ===
