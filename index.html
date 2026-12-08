@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -113,30 +113,6 @@
                 z-index: 1;
                 pointer-events: none;
             }
-            .cyber-center {
-                position: relative;
-                z-index: 3;
-                width: min(540px, 92vw);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                padding: 2rem 1.5rem;
-                perspective: 1200px;
-                transform-style: preserve-3d;
-                transition: transform 0.18s ease-out;
-            }
-            .cyber-emblem {
-                position: relative;
-                width: 142px;
-                height: 142px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                margin-bottom: 1.5rem;
-                transform: translateZ(45px);
-                transform-style: preserve-3d;
-            }
             .cyber-grid-bg {
                 position: absolute;
                 inset: 0;
@@ -226,18 +202,25 @@
                 transition: transform 0.18s ease-out;
             }
             .cyber-3d-stage {
-                width: 100%;
-                height: 210px;
+                position: relative;
+                width: 184px;
+                height: 168px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 margin-bottom: 0.35rem;
                 pointer-events: none;
             }
+            #cyberLogo3d {
+                width: 184px;
+                height: 168px;
+                display: block;
+                filter: drop-shadow(0 0 24px rgba(0, 255, 163, 0.25));
+            }
             .cyber-emblem {
                 position: relative;
-                width: 132px;
-                height: 132px;
+                width: 112px;
+                height: 112px;
                 display: none;
                 align-items: center;
                 justify-content: center;
@@ -2574,6 +2557,7 @@
             </div>
             <div class="cyber-center">
                 <div class="cyber-3d-stage" id="cyber3dStage">
+                    <canvas id="cyberLogo3d"></canvas>
                     <div class="cyber-emblem" id="cyberEmblemFallback">
                         <div class="cyber-ring r1"></div>
                         <div class="cyber-ring r2"></div>
@@ -5273,200 +5257,336 @@
                 let threeRenderer = null;
                 document.body.style.overflow = "hidden";
 
-                // 3D WebGL Realistic Cybersecurity NK Logo Model (Three.js)
+                // 3D WebGL Realistic Cybersecurity Model (Background Cyber Vortex + Dedicated 3D Shield/Globe Logo)
                 const fallbackEmblem = document.getElementById("cyberEmblemFallback");
+                const logo3dCanvas = document.getElementById("cyberLogo3d");
+                let logoRenderer = null;
                 let threeActive = false;
-                if (threeCanvas && typeof THREE !== "undefined") {
+                if (typeof THREE !== "undefined" && logo3dCanvas) {
                     try {
-                        const scene = new THREE.Scene();
-                        scene.fog = new THREE.FogExp2(0x050608, 0.068);
-                        const camera = new THREE.PerspectiveCamera(
-                            50,
-                            window.innerWidth / window.innerHeight,
-                            0.1,
-                            100,
-                        );
-                        camera.position.set(0, 0.25, 8.2);
+                        // 1) Full-screen 3D Cyber Grid + Swirling Security Particle Vortex
+                        let bgScene = null;
+                        let bgCam = null;
+                        let bgCloud = null;
+                        if (threeCanvas) {
+                            bgScene = new THREE.Scene();
+                            bgScene.fog = new THREE.FogExp2(0x050608, 0.065);
+                            bgCam = new THREE.PerspectiveCamera(
+                                55,
+                                window.innerWidth / window.innerHeight,
+                                0.1,
+                                100,
+                            );
+                            bgCam.position.set(0, 0.4, 8.5);
+                            threeRenderer = new THREE.WebGLRenderer({
+                                canvas: threeCanvas,
+                                alpha: true,
+                                antialias: true,
+                            });
+                            threeRenderer.setSize(
+                                window.innerWidth,
+                                window.innerHeight,
+                            );
+                            threeRenderer.setPixelRatio(
+                                Math.min(window.devicePixelRatio || 1, 2),
+                            );
 
-                        threeRenderer = new THREE.WebGLRenderer({
-                            canvas: threeCanvas,
+                            const grid = new THREE.GridHelper(
+                                36,
+                                36,
+                                0x00ffa3,
+                                0x0b221e,
+                            );
+                            grid.position.y = -3.4;
+                            grid.material.transparent = true;
+                            grid.material.opacity = 0.22;
+                            bgScene.add(grid);
+
+                            const pCount = 550;
+                            const pPos = new Float32Array(pCount * 3);
+                            const pCol = new Float32Array(pCount * 3);
+                            const palette = [
+                                new THREE.Color(0x00ffa3),
+                                new THREE.Color(0x38bdf8),
+                                new THREE.Color(0xa855f7),
+                            ];
+                            for (let i = 0; i < pCount; i++) {
+                                const r = 3.0 + Math.random() * 8.0;
+                                const theta = Math.random() * Math.PI * 2;
+                                const phi = Math.acos(2 * Math.random() - 1);
+                                pPos[i * 3] =
+                                    r * Math.sin(phi) * Math.cos(theta);
+                                pPos[i * 3 + 1] =
+                                    r * Math.sin(phi) * Math.sin(theta);
+                                pPos[i * 3 + 2] = r * Math.cos(phi);
+                                const c = palette[i % palette.length];
+                                pCol[i * 3] = c.r;
+                                pCol[i * 3 + 1] = c.g;
+                                pCol[i * 3 + 2] = c.b;
+                            }
+                            const pGeo = new THREE.BufferGeometry();
+                            pGeo.setAttribute(
+                                "position",
+                                new THREE.BufferAttribute(pPos, 3),
+                            );
+                            pGeo.setAttribute(
+                                "color",
+                                new THREE.BufferAttribute(pCol, 3),
+                            );
+                            bgCloud = new THREE.Points(
+                                pGeo,
+                                new THREE.PointsMaterial({
+                                    size: 0.06,
+                                    vertexColors: true,
+                                    transparent: true,
+                                    opacity: 0.8,
+                                }),
+                            );
+                            bgScene.add(bgCloud);
+                        }
+
+                        // 2) Dedicated Compact 3D Cybersecurity Shield + Padlock + Threat Globe Model
+                        const stageW = 184;
+                        const stageH = 168;
+                        const scene = new THREE.Scene();
+                        const camera = new THREE.PerspectiveCamera(
+                            38,
+                            stageW / stageH,
+                            0.1,
+                            50,
+                        );
+                        camera.position.set(0, 0, 7.6);
+
+                        logoRenderer = new THREE.WebGLRenderer({
+                            canvas: logo3dCanvas,
                             alpha: true,
                             antialias: true,
                         });
-                        threeRenderer.setSize(
-                            window.innerWidth,
-                            window.innerHeight,
-                        );
-                        threeRenderer.setPixelRatio(
+                        logoRenderer.setSize(stageW, stageH, false);
+                        logoRenderer.setPixelRatio(
                             Math.min(window.devicePixelRatio || 1, 2),
                         );
 
-                        // Dynamic 3-point + orbiting cyber lighting
-                        scene.add(new THREE.AmbientLight(0x16302b, 1.8));
-                        const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
-                        dirLight.position.set(3, 6, 8);
+                        scene.add(new THREE.AmbientLight(0x1f3a36, 2.2));
+                        const dirLight = new THREE.DirectionalLight(
+                            0xffffff,
+                            1.8,
+                        );
+                        dirLight.position.set(3, 5, 7);
                         scene.add(dirLight);
-                        const keyLight = new THREE.PointLight(0x00ffa3, 4.2, 26);
-                        keyLight.position.set(4, 3, 5);
+                        const keyLight = new THREE.PointLight(
+                            0x00ffa3,
+                            4.5,
+                            22,
+                        );
+                        keyLight.position.set(3.5, 2.5, 4);
                         scene.add(keyLight);
-                        const rimLight = new THREE.PointLight(0x38bdf8, 3.6, 26);
-                        rimLight.position.set(-4.5, -2.5, 4);
+                        const rimLight = new THREE.PointLight(
+                            0x38bdf8,
+                            3.8,
+                            22,
+                        );
+                        rimLight.position.set(-3.5, -2.5, 4);
                         scene.add(rimLight);
-                        const accentLight = new THREE.PointLight(0xa855f7, 2.8, 22);
-                        accentLight.position.set(0, 4.5, -3);
-                        scene.add(accentLight);
 
-                        // Cyber perspective floor grid
-                        const grid = new THREE.GridHelper(32, 32, 0x00ffa3, 0x0c2420);
-                        grid.position.y = -3.4;
-                        grid.material.transparent = true;
-                        grid.material.opacity = 0.25;
-                        scene.add(grid);
-
-                        // Main 3D Logo Assembly positioned cleanly in upper-center viewport
                         const rootGroup = new THREE.Group();
-                        rootGroup.position.set(0, 1.38, 0);
                         scene.add(rootGroup);
 
-                        // Helper to extrude 3D beveled logo shapes
-                        const extrudeOpts = {
-                            depth: 0.34,
-                            bevelEnabled: true,
-                            bevelThickness: 0.05,
-                            bevelSize: 0.04,
-                            bevelSegments: 4,
-                        };
+                        // Inner Geodesic Cyber Defense Globe
+                        const globeMesh = new THREE.Mesh(
+                            new THREE.IcosahedronGeometry(1.45, 2),
+                            new THREE.MeshBasicMaterial({
+                                color: 0x00ffa3,
+                                wireframe: true,
+                                transparent: true,
+                                opacity: 0.18,
+                            }),
+                        );
+                        rootGroup.add(globeMesh);
 
-                        // 3D "N" shape
-                        const nShape = new THREE.Shape();
-                        nShape.moveTo(-0.96, -0.58);
-                        nShape.lineTo(-0.96, 0.58);
-                        nShape.lineTo(-0.68, 0.58);
-                        nShape.lineTo(-0.26, -0.14);
-                        nShape.lineTo(-0.26, 0.58);
-                        nShape.lineTo(-0.04, 0.58);
-                        nShape.lineTo(-0.04, -0.58);
-                        nShape.lineTo(-0.32, -0.58);
-                        nShape.lineTo(-0.74, 0.14);
-                        nShape.lineTo(-0.74, -0.58);
-                        nShape.closePath();
+                        // 3D Cybersecurity Shield + Padlock Model
+                        const shieldShape = new THREE.Shape();
+                        shieldShape.moveTo(0, 1.38);
+                        shieldShape.lineTo(1.12, 1.0);
+                        shieldShape.quadraticCurveTo(1.1, -0.25, 0, -1.42);
+                        shieldShape.quadraticCurveTo(-1.1, -0.25, -1.12, 1.0);
+                        shieldShape.closePath();
 
-                        // 3D "K" shape
-                        const kShape = new THREE.Shape();
-                        kShape.moveTo(0.14, -0.58);
-                        kShape.lineTo(0.14, 0.58);
-                        kShape.lineTo(0.38, 0.58);
-                        kShape.lineTo(0.38, 0.1);
-                        kShape.lineTo(0.76, 0.58);
-                        kShape.lineTo(1.04, 0.58);
-                        kShape.lineTo(0.58, 0.02);
-                        kShape.lineTo(1.06, -0.58);
-                        kShape.lineTo(0.76, -0.58);
-                        kShape.lineTo(0.38, -0.08);
-                        kShape.lineTo(0.38, -0.58);
-                        kShape.closePath();
-
-                        const logoMetalMat = new THREE.MeshStandardMaterial({
-                            color: 0xe2e8f0,
-                            metalness: 0.92,
-                            roughness: 0.14,
-                            emissive: 0x004b38,
-                            emissiveIntensity: 0.45,
-                        });
-                        const logoWireMat = new THREE.MeshBasicMaterial({
-                            color: 0x00ffa3,
-                            wireframe: true,
-                            transparent: true,
-                            opacity: 0.22,
-                        });
+                        const shieldBodyGeo = new THREE.ExtrudeGeometry(
+                            shieldShape,
+                            {
+                                depth: 0.24,
+                                bevelEnabled: true,
+                                bevelThickness: 0.06,
+                                bevelSize: 0.05,
+                                bevelSegments: 4,
+                            },
+                        );
+                        shieldBodyGeo.translate(0, 0, -0.12);
 
                         const logoGroup = new THREE.Group();
-                        [nShape, kShape].forEach((shape) => {
-                            const geo = new THREE.ExtrudeGeometry(shape, extrudeOpts);
-                            geo.translate(0, 0, -0.17);
-                            const solid = new THREE.Mesh(geo, logoMetalMat);
-                            const wire = new THREE.Mesh(geo, logoWireMat);
-                            wire.scale.setScalar(1.015);
-                            logoGroup.add(solid);
-                            logoGroup.add(wire);
-                        });
-                        rootGroup.add(logoGroup);
-
-                        // 3D Extruded Hexagonal Cyber Shield Frame around NK
-                        const hexOuter = new THREE.Shape();
-                        const hexInner = new THREE.Path();
-                        const outerR = 1.62;
-                        const innerR = 1.38;
-                        for (let i = 0; i < 6; i++) {
-                            const ang = (Math.PI / 3) * i - Math.PI / 6;
-                            const ox = Math.cos(ang) * outerR;
-                            const oy = Math.sin(ang) * outerR;
-                            const ix = Math.cos(ang) * innerR;
-                            const iy = Math.sin(ang) * innerR;
-                            if (i === 0) {
-                                hexOuter.moveTo(ox, oy);
-                                hexInner.moveTo(ix, iy);
-                            } else {
-                                hexOuter.lineTo(ox, oy);
-                                hexInner.lineTo(ix, iy);
-                            }
-                        }
-                        hexOuter.closePath();
-                        hexInner.closePath();
-                        hexOuter.holes.push(hexInner);
-
-                        const shieldGeo = new THREE.ExtrudeGeometry(hexOuter, {
-                            depth: 0.22,
-                            bevelEnabled: true,
-                            bevelThickness: 0.04,
-                            bevelSize: 0.03,
-                            bevelSegments: 3,
-                        });
-                        shieldGeo.translate(0, 0, -0.11);
-                        const shieldMat = new THREE.MeshStandardMaterial({
-                            color: 0x0f172a,
-                            metalness: 0.88,
-                            roughness: 0.18,
-                            emissive: 0x00ffa3,
-                            emissiveIntensity: 0.28,
-                        });
-                        const shieldMesh = new THREE.Mesh(shieldGeo, shieldMat);
-                        const shieldWire = new THREE.Mesh(
-                            shieldGeo,
+                        logoGroup.add(
+                            new THREE.Mesh(
+                                shieldBodyGeo,
+                                new THREE.MeshStandardMaterial({
+                                    color: 0x0c1622,
+                                    metalness: 0.9,
+                                    roughness: 0.18,
+                                    emissive: 0x004d38,
+                                    emissiveIntensity: 0.55,
+                                }),
+                            ),
+                        );
+                        const shieldWireMesh = new THREE.Mesh(
+                            shieldBodyGeo,
                             new THREE.MeshBasicMaterial({
-                                color: 0x38bdf8,
+                                color: 0x00ffa3,
                                 wireframe: true,
                                 transparent: true,
                                 opacity: 0.25,
                             }),
                         );
-                        rootGroup.add(shieldMesh);
-                        rootGroup.add(shieldWire);
+                        shieldWireMesh.scale.setScalar(1.025);
+                        logoGroup.add(shieldWireMesh);
 
-                        // 3 Gyroscopic 3D Orbital Rings + 6 Glowing Satellite Crystals
+                        // Outer Neon Emerald Shield Rim
+                        const frameOuter = new THREE.Shape();
+                        frameOuter.moveTo(0, 1.46);
+                        frameOuter.lineTo(1.22, 1.05);
+                        frameOuter.quadraticCurveTo(1.2, -0.28, 0, -1.52);
+                        frameOuter.quadraticCurveTo(-1.2, -0.28, -1.22, 1.05);
+                        frameOuter.closePath();
+                        const frameHole = new THREE.Path();
+                        frameHole.moveTo(0, 1.24);
+                        frameHole.lineTo(1.0, 0.89);
+                        frameHole.quadraticCurveTo(0.98, -0.2, 0, -1.26);
+                        frameHole.quadraticCurveTo(-0.98, -0.2, -1.0, 0.89);
+                        frameHole.closePath();
+                        frameOuter.holes.push(frameHole);
+
+                        const frameGeo = new THREE.ExtrudeGeometry(frameOuter, {
+                            depth: 0.3,
+                            bevelEnabled: true,
+                            bevelThickness: 0.04,
+                            bevelSize: 0.03,
+                            bevelSegments: 3,
+                        });
+                        frameGeo.translate(0, 0, -0.15);
+                        logoGroup.add(
+                            new THREE.Mesh(
+                                frameGeo,
+                                new THREE.MeshStandardMaterial({
+                                    color: 0x00ffa3,
+                                    metalness: 0.85,
+                                    roughness: 0.16,
+                                    emissive: 0x00ffa3,
+                                    emissiveIntensity: 0.45,
+                                }),
+                            ),
+                        );
+
+                        // 3D Metallic Padlock Body
+                        const lockBodyShape = new THREE.Shape();
+                        const lw = 0.44,
+                            lh = 0.35,
+                            lr = 0.08;
+                        lockBodyShape.moveTo(-lw + lr, -lh);
+                        lockBodyShape.lineTo(lw - lr, -lh);
+                        lockBodyShape.quadraticCurveTo(lw, -lh, lw, -lh + lr);
+                        lockBodyShape.lineTo(lw, lh - lr);
+                        lockBodyShape.quadraticCurveTo(lw, lh, lw - lr, lh);
+                        lockBodyShape.lineTo(-lw + lr, lh);
+                        lockBodyShape.quadraticCurveTo(-lw, lh, -lw, lh - lr);
+                        lockBodyShape.lineTo(-lw, -lh + lr);
+                        lockBodyShape.quadraticCurveTo(
+                            -lw,
+                            -lh,
+                            -lw + lr,
+                            -lh,
+                        );
+
+                        const lockGeo = new THREE.ExtrudeGeometry(
+                            lockBodyShape,
+                            {
+                                depth: 0.4,
+                                bevelEnabled: true,
+                                bevelThickness: 0.04,
+                                bevelSize: 0.03,
+                                bevelSegments: 3,
+                            },
+                        );
+                        lockGeo.translate(0, -0.22, -0.2);
+                        logoGroup.add(
+                            new THREE.Mesh(
+                                lockGeo,
+                                new THREE.MeshStandardMaterial({
+                                    color: 0xf8fafc,
+                                    metalness: 0.92,
+                                    roughness: 0.12,
+                                    emissive: 0x38bdf8,
+                                    emissiveIntensity: 0.22,
+                                }),
+                            ),
+                        );
+
+                        // 3D Padlock Shackle Arch
+                        const shackle = new THREE.Mesh(
+                            new THREE.TorusGeometry(0.26, 0.065, 16, 36, Math.PI),
+                            new THREE.MeshStandardMaterial({
+                                color: 0x38bdf8,
+                                metalness: 0.9,
+                                roughness: 0.14,
+                                emissive: 0x38bdf8,
+                                emissiveIntensity: 0.45,
+                            }),
+                        );
+                        shackle.position.set(0, 0.12, 0);
+                        logoGroup.add(shackle);
+
+                        // Glowing Keyhole Core (front & back)
+                        const keyholeMat = new THREE.MeshBasicMaterial({
+                            color: 0x00ffa3,
+                        });
+                        [-0.25, 0.25].forEach((zOff) => {
+                            const khCircle = new THREE.Mesh(
+                                new THREE.CylinderGeometry(0.085, 0.085, 0.04, 24),
+                                keyholeMat,
+                            );
+                            khCircle.rotation.x = Math.PI / 2;
+                            khCircle.position.set(0, -0.16, zOff);
+                            const khSlot = new THREE.Mesh(
+                                new THREE.BoxGeometry(0.06, 0.17, 0.04),
+                                keyholeMat,
+                            );
+                            khSlot.position.set(0, -0.27, zOff);
+                            logoGroup.add(khCircle);
+                            logoGroup.add(khSlot);
+                        });
+                        rootGroup.add(logoGroup);
+
+                        // 3 Gyroscopic 3D Firewall Rings + Orbiting Crystal Satellites
                         const ringConfigs = [
-                            { r: 2.05, tube: 0.024, color: 0x00ffa3, rx: 1.1, ry: 0.4, speed: 0.022 },
-                            { r: 2.38, tube: 0.02, color: 0x38bdf8, rx: -0.9, ry: 1.0, speed: -0.018 },
-                            { r: 2.68, tube: 0.016, color: 0xa855f7, rx: 0.45, ry: -1.1, speed: 0.014 },
+                            { r: 1.85, tube: 0.025, color: 0x00ffa3, rx: 1.1, ry: 0.4, speed: 0.024 },
+                            { r: 2.1, tube: 0.02, color: 0x38bdf8, rx: -0.9, ry: 1.0, speed: -0.02 },
+                            { r: 2.32, tube: 0.018, color: 0xa855f7, rx: 0.45, ry: -1.1, speed: 0.015 },
                         ];
                         const gyroRings = [];
                         ringConfigs.forEach((cfg, idx) => {
                             const rg = new THREE.Group();
                             rg.rotation.set(cfg.rx, cfg.ry, 0);
-                            const rMesh = new THREE.Mesh(
-                                new THREE.TorusGeometry(cfg.r, cfg.tube, 16, 120),
-                                new THREE.MeshBasicMaterial({
-                                    color: cfg.color,
-                                    transparent: true,
-                                    opacity: 0.68,
-                                }),
+                            rg.add(
+                                new THREE.Mesh(
+                                    new THREE.TorusGeometry(cfg.r, cfg.tube, 16, 120),
+                                    new THREE.MeshBasicMaterial({
+                                        color: cfg.color,
+                                        transparent: true,
+                                        opacity: 0.72,
+                                    }),
+                                ),
                             );
-                            rg.add(rMesh);
-
-                            // Orbiting crystal satellites
                             for (let s = 0; s < 2; s++) {
                                 const sat = new THREE.Mesh(
-                                    new THREE.OctahedronGeometry(0.085, 0),
+                                    new THREE.OctahedronGeometry(0.09, 0),
                                     new THREE.MeshBasicMaterial({ color: cfg.color }),
                                 );
                                 const angle = s * Math.PI + idx;
@@ -5481,38 +5601,17 @@
                             gyroRings.push({ group: rg, speed: cfg.speed });
                         });
 
-                        // 650-particle swirling 3D cyber vortex
-                        const pCount = 650;
-                        const pPos = new Float32Array(pCount * 3);
-                        const pCol = new Float32Array(pCount * 3);
-                        const palette = [
-                            new THREE.Color(0x00ffa3),
-                            new THREE.Color(0x38bdf8),
-                            new THREE.Color(0xa855f7),
-                        ];
-                        for (let i = 0; i < pCount; i++) {
-                            const r = 3.2 + Math.random() * 7.5;
-                            const theta = Math.random() * Math.PI * 2;
-                            const phi = Math.acos(2 * Math.random() - 1);
-                            pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-                            pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-                            pPos[i * 3 + 2] = r * Math.cos(phi);
-                            const c = palette[i % palette.length];
-                            pCol[i * 3] = c.r;
-                            pCol[i * 3 + 1] = c.g;
-                            pCol[i * 3 + 2] = c.b;
-                        }
-                        const pGeo = new THREE.BufferGeometry();
-                        pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
-                        pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
-                        const pMat = new THREE.PointsMaterial({
-                            size: 0.065,
-                            vertexColors: true,
-                            transparent: true,
-                            opacity: 0.85,
-                        });
-                        const pCloud = new THREE.Points(pGeo, pMat);
-                        scene.add(pCloud);
+                        // Volumetric laser scan ring sweeping vertically
+                        const scanRing = new THREE.Mesh(
+                            new THREE.TorusGeometry(1.65, 0.018, 12, 90),
+                            new THREE.MeshBasicMaterial({
+                                color: 0x00ffa3,
+                                transparent: true,
+                                opacity: 0.75,
+                            }),
+                        );
+                        scanRing.rotation.x = Math.PI / 2;
+                        rootGroup.add(scanRing);
 
                         let targetX = 0,
                             targetY = 0;
@@ -5527,9 +5626,10 @@
                         window.addEventListener("mousemove", onPreloaderMove);
 
                         const onThreeResize = () => {
-                            if (dismissed || !threeRenderer) return;
-                            camera.aspect = window.innerWidth / window.innerHeight;
-                            camera.updateProjectionMatrix();
+                            if (dismissed || !threeRenderer || !bgCam) return;
+                            bgCam.aspect =
+                                window.innerWidth / window.innerHeight;
+                            bgCam.updateProjectionMatrix();
                             threeRenderer.setSize(
                                 window.innerWidth,
                                 window.innerHeight,
@@ -5540,31 +5640,37 @@
                         let tClock = 0;
                         const animate3D = () => {
                             if (dismissed) return;
-                            tClock += 0.025;
-                            // Smooth 3D NK Logo oscillation + full 360 rotation
-                            logoGroup.rotation.y = Math.sin(tClock * 0.9) * 0.55 + tClock * 0.65;
+                            tClock += 0.028;
+                            logoGroup.rotation.y =
+                                Math.sin(tClock * 0.85) * 0.5 + tClock * 0.75;
                             logoGroup.rotation.x = Math.sin(tClock * 0.7) * 0.14;
-                            shieldMesh.rotation.y = -Math.sin(tClock * 0.6) * 0.35;
-                            shieldWire.rotation.y = shieldMesh.rotation.y;
-                            rootGroup.position.y = 1.38 + Math.sin(tClock * 1.5) * 0.08;
+                            globeMesh.rotation.y -= 0.012;
+                            globeMesh.rotation.x += 0.006;
+                            scanRing.position.y = Math.sin(tClock * 1.8) * 1.35;
 
                             gyroRings.forEach((gr) => {
                                 gr.group.rotation.z += gr.speed;
                                 gr.group.rotation.x += gr.speed * 0.35;
                             });
 
-                            keyLight.position.x = Math.cos(tClock * 1.4) * 5;
-                            keyLight.position.z = Math.sin(tClock * 1.4) * 5;
-                            rimLight.position.x = Math.cos(tClock * 1.1 + 2) * 5;
-                            pCloud.rotation.y += 0.0035;
-                            pCloud.rotation.x += 0.001;
+                            keyLight.position.x = Math.cos(tClock * 1.4) * 4;
+                            keyLight.position.z = Math.sin(tClock * 1.4) * 4;
+                            rimLight.position.x = Math.cos(tClock * 1.1 + 2) * 4;
 
                             camera.position.x +=
-                                (targetX * 1.5 - camera.position.x) * 0.07;
+                                (targetX * 0.8 - camera.position.x) * 0.08;
                             camera.position.y +=
-                                (0.25 - targetY * 1.1 - camera.position.y) * 0.07;
-                            camera.lookAt(0, 0.7, 0);
-                            threeRenderer.render(scene, camera);
+                                (-targetY * 0.6 - camera.position.y) * 0.08;
+                            camera.lookAt(0, 0, 0);
+                            logoRenderer.render(scene, camera);
+
+                            if (threeRenderer && bgScene && bgCam && bgCloud) {
+                                bgCloud.rotation.y += 0.003;
+                                bgCam.position.x +=
+                                    (targetX * 1.2 - bgCam.position.x) * 0.05;
+                                bgCam.lookAt(0, 0, 0);
+                                threeRenderer.render(bgScene, bgCam);
+                            }
                             threeRaf = requestAnimationFrame(animate3D);
                         };
                         threeRaf = requestAnimationFrame(animate3D);
@@ -5574,6 +5680,7 @@
                     }
                 }
                 if (!threeActive && fallbackEmblem) {
+                    if (logo3dCanvas) logo3dCanvas.style.display = "none";
                     fallbackEmblem.classList.add("fallback-visible");
                 }
 
@@ -5681,6 +5788,7 @@
                     if (matrixRaf) cancelAnimationFrame(matrixRaf);
                     if (threeRaf) cancelAnimationFrame(threeRaf);
                     if (threeRenderer) threeRenderer.dispose();
+                    if (logoRenderer) logoRenderer.dispose();
                     if (fillEl) fillEl.style.width = "100%";
                     if (pctEl) pctEl.textContent = "100%";
                     if (hexClockEl)
