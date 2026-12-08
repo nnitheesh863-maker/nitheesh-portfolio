@@ -4,21 +4,25 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>
-            Nitheesh Kumar S &mdash; Full Stack Developer &amp; Designer
+            Nitheesh Kumar S &mdash; AI &amp; Full Stack Developer
         </title>
         <meta
             name="description"
-            content="Portfolio of Nitheesh Kumar S &mdash; building intelligent systems with modern web technologies"
+            content="Portfolio of Nitheesh Kumar S &mdash; AI-focused Full Stack Developer building RAG platforms, ML systems, and scalable web applications"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
             rel="stylesheet"
         />
         <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
         />
         <style>
             *,
@@ -70,6 +74,802 @@
             button {
                 cursor: pointer;
                 font-family: inherit;
+            }
+
+            /* ===== CYBERSECURITY PRELOADER ===== */
+            #cyberPreloader {
+                position: fixed;
+                inset: 0;
+                z-index: 99999;
+                background: #050608;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                transition:
+                    opacity 0.75s cubic-bezier(0.23, 1, 0.32, 1),
+                    transform 0.75s cubic-bezier(0.23, 1, 0.32, 1),
+                    visibility 0.75s;
+            }
+            #cyberPreloader.done {
+                opacity: 0;
+                transform: scale(1.04);
+                visibility: hidden;
+                pointer-events: none;
+            }
+            #cyberMatrix {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                opacity: 0.16;
+                pointer-events: none;
+            }
+            #cyber3dCanvas {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                pointer-events: none;
+            }
+            .cyber-center {
+                position: relative;
+                z-index: 3;
+                width: min(540px, 92vw);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 2rem 1.5rem;
+                perspective: 1200px;
+                transform-style: preserve-3d;
+                transition: transform 0.18s ease-out;
+            }
+            .cyber-emblem {
+                position: relative;
+                width: 142px;
+                height: 142px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1.5rem;
+                transform: translateZ(45px);
+                transform-style: preserve-3d;
+            }
+            .cyber-grid-bg {
+                position: absolute;
+                inset: 0;
+                background-image:
+                    linear-gradient(rgba(0, 255, 163, 0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 255, 163, 0.04) 1px, transparent 1px);
+                background-size: 42px 42px;
+                mask-image: radial-gradient(circle at center, #000 35%, transparent 80%);
+                -webkit-mask-image: radial-gradient(circle at center, #000 35%, transparent 80%);
+                pointer-events: none;
+            }
+            .cyber-scanline {
+                position: absolute;
+                left: 0;
+                right: 0;
+                height: 120px;
+                background: linear-gradient(
+                    180deg,
+                    transparent,
+                    rgba(0, 255, 163, 0.08),
+                    transparent
+                );
+                animation: cyberScan 2.6s linear infinite;
+                pointer-events: none;
+            }
+            @keyframes cyberScan {
+                0% {
+                    transform: translateY(-120px);
+                }
+                100% {
+                    transform: translateY(100vh);
+                }
+            }
+            .cyber-corner {
+                position: absolute;
+                width: 28px;
+                height: 28px;
+                border-color: rgba(0, 255, 163, 0.45);
+                border-style: solid;
+                pointer-events: none;
+            }
+            .cyber-corner.tl {
+                top: 24px;
+                left: 24px;
+                border-width: 2px 0 0 2px;
+            }
+            .cyber-corner.tr {
+                top: 24px;
+                right: 24px;
+                border-width: 2px 2px 0 0;
+            }
+            .cyber-corner.bl {
+                bottom: 24px;
+                left: 24px;
+                border-width: 0 0 2px 2px;
+            }
+            .cyber-corner.br {
+                bottom: 24px;
+                right: 24px;
+                border-width: 0 2px 2px 0;
+            }
+            .cyber-hud-top {
+                position: absolute;
+                top: 26px;
+                left: 64px;
+                right: 64px;
+                display: flex;
+                justify-content: space-between;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.68rem;
+                letter-spacing: 2px;
+                color: rgba(0, 255, 163, 0.7);
+                text-transform: uppercase;
+                pointer-events: none;
+            }
+            .cyber-center {
+                position: relative;
+                z-index: 2;
+                width: min(520px, 90vw);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+            .cyber-emblem {
+                position: relative;
+                width: 132px;
+                height: 132px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1.75rem;
+            }
+            .cyber-ring {
+                position: absolute;
+                border-radius: 50%;
+                border: 1.5px solid transparent;
+            }
+            .cyber-ring.r1 {
+                inset: 0;
+                border-top-color: #00ffa3;
+                border-right-color: rgba(0, 255, 163, 0.3);
+                animation: cyberSpin 2.4s linear infinite;
+                box-shadow: 0 0 24px rgba(0, 255, 163, 0.18);
+            }
+            .cyber-ring.r2 {
+                inset: 12px;
+                border-bottom-color: #38bdf8;
+                border-left-color: rgba(56, 189, 248, 0.35);
+                animation: cyberSpinRev 1.8s linear infinite;
+            }
+            .cyber-ring.r3 {
+                inset: 24px;
+                border: 1px dashed rgba(255, 255, 255, 0.28);
+                animation: cyberSpin 6s linear infinite;
+            }
+            .cyber-radar {
+                position: absolute;
+                inset: 12px;
+                border-radius: 50%;
+                background: conic-gradient(
+                    from 0deg,
+                    rgba(0, 255, 163, 0.25),
+                    transparent 65deg
+                );
+                animation: cyberSpin 2s linear infinite;
+            }
+            @keyframes cyberSpin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            @keyframes cyberSpinRev {
+                to {
+                    transform: rotate(-360deg);
+                }
+            }
+            .cyber-core {
+                position: relative;
+                width: 60px;
+                height: 60px;
+                border-radius: 16px;
+                background: rgba(0, 255, 163, 0.08);
+                border: 1px solid rgba(0, 255, 163, 0.4);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #00ffa3;
+                font-size: 1.5rem;
+                box-shadow:
+                    0 0 30px rgba(0, 255, 163, 0.22),
+                    inset 0 0 18px rgba(0, 255, 163, 0.12);
+                animation: cyberPulse 1.6s ease-in-out infinite;
+            }
+            @keyframes cyberPulse {
+                0%,
+                100% {
+                    transform: scale(1);
+                    box-shadow:
+                        0 0 24px rgba(0, 255, 163, 0.2),
+                        inset 0 0 16px rgba(0, 255, 163, 0.1);
+                }
+                50% {
+                    transform: scale(1.06);
+                    box-shadow:
+                        0 0 38px rgba(0, 255, 163, 0.4),
+                        inset 0 0 22px rgba(0, 255, 163, 0.22);
+                }
+            }
+            .cyber-tag {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+                color: #00ffa3;
+                text-transform: uppercase;
+                margin-bottom: 0.6rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+            }
+            .cyber-tag .pulse-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #00ffa3;
+                box-shadow: 0 0 10px #00ffa3;
+                animation: blink 0.9s infinite;
+            }
+            .cyber-title {
+                font-family: "JetBrains Mono", monospace;
+                font-size: clamp(1.35rem, 4vw, 2.2rem);
+                font-weight: 800;
+                letter-spacing: 4px;
+                color: #fff;
+                text-transform: uppercase;
+                text-shadow: 0 0 22px rgba(0, 255, 163, 0.32);
+                margin-bottom: 0.35rem;
+                min-height: 2.6rem;
+            }
+            .cyber-sub {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.74rem;
+                letter-spacing: 2px;
+                color: #94a3b8;
+                text-transform: uppercase;
+                margin-bottom: 1.5rem;
+            }
+            .cyber-terminal {
+                width: 100%;
+                background: rgba(12, 16, 20, 0.85);
+                border: 1px solid rgba(0, 255, 163, 0.18);
+                border-radius: 14px;
+                padding: 0.95rem 1.1rem;
+                text-align: left;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.72rem;
+                line-height: 1.65;
+                color: #a1a1aa;
+                margin-bottom: 1.25rem;
+                box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+            }
+            .cyber-log {
+                opacity: 0;
+                transform: translateX(-8px);
+                transition:
+                    opacity 0.25s ease,
+                    transform 0.25s ease;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .cyber-log.show {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            .cyber-log .ok {
+                color: #00ffa3;
+                font-weight: 600;
+            }
+            .cyber-log .cyan {
+                color: #38bdf8;
+            }
+            .cyber-progress-wrap {
+                width: 100%;
+                margin-bottom: 0.9rem;
+            }
+            .cyber-progress-meta {
+                display: flex;
+                justify-content: space-between;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.7rem;
+                color: #cbd5e1;
+                margin-bottom: 0.45rem;
+                letter-spacing: 1px;
+            }
+            .cyber-progress-pct {
+                color: #00ffa3;
+                font-weight: 700;
+            }
+            .cyber-progress-track {
+                width: 100%;
+                height: 6px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.06);
+                overflow: hidden;
+                border: 1px solid rgba(0, 255, 163, 0.15);
+            }
+            .cyber-progress-fill {
+                height: 100%;
+                width: 0%;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #00ffa3, #38bdf8);
+                box-shadow: 0 0 18px rgba(0, 255, 163, 0.55);
+                transition: width 0.08s linear;
+            }
+            .cyber-skip {
+                margin-top: 0.35rem;
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: #94a3b8;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.68rem;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                padding: 0.4rem 0.9rem;
+                border-radius: 999px;
+                transition: all 0.2s ease;
+            }
+            .cyber-skip:hover {
+                color: #00ffa3;
+                border-color: rgba(0, 255, 163, 0.45);
+                background: rgba(0, 255, 163, 0.06);
+            }
+
+            /* ===== HIGH-ANIMATION 3D GLASS MENU BAR ===== */
+            #mainNav {
+                position: fixed;
+                top: 16px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: min(1160px, calc(100% - 2rem));
+                z-index: 9000;
+                border-radius: 20px;
+                background: rgba(12, 13, 17, 0.62);
+                backdrop-filter: blur(22px) saturate(160%);
+                -webkit-backdrop-filter: blur(22px) saturate(160%);
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                box-shadow:
+                    0 16px 48px rgba(0, 0, 0, 0.45),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+                overflow: hidden;
+            }
+            #mainNav::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    110deg,
+                    transparent 20%,
+                    rgba(0, 255, 163, 0.12) 45%,
+                    rgba(56, 189, 248, 0.14) 55%,
+                    transparent 80%
+                );
+                transform: translateX(-100%);
+                animation: navShimmer 6s ease-in-out infinite;
+                pointer-events: none;
+            }
+            @keyframes navShimmer {
+                0%,
+                65% {
+                    transform: translateX(-100%);
+                }
+                100% {
+                    transform: translateX(120%);
+                }
+            }
+            #mainNav.scrolled {
+                top: 10px;
+                background: rgba(10, 11, 15, 0.86);
+                border-color: rgba(0, 255, 163, 0.22);
+                box-shadow:
+                    0 20px 60px rgba(0, 0, 0, 0.65),
+                    0 0 32px rgba(0, 255, 163, 0.08);
+            }
+            .nav-inner {
+                position: relative;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.65rem 1.1rem;
+            }
+            .nav-brand {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.65rem;
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                font-size: 0.98rem;
+                color: #fff;
+                flex-shrink: 0;
+            }
+            .nav-brand-orb {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                background: linear-gradient(135deg, #00ffa3, #38bdf8);
+                color: #050608;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.85rem;
+                font-weight: 900;
+                box-shadow: 0 0 20px rgba(0, 255, 163, 0.35);
+                transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            }
+            .nav-brand:hover .nav-brand-orb {
+                transform: rotate(12deg) scale(1.08);
+            }
+            .nav-brand-tag {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.62rem;
+                letter-spacing: 1.5px;
+                color: #00ffa3;
+                padding: 0.16rem 0.48rem;
+                border-radius: 999px;
+                background: rgba(0, 255, 163, 0.08);
+                border: 1px solid rgba(0, 255, 163, 0.25);
+            }
+            .nav-links {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+                list-style: none;
+                padding: 0.25rem;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+            }
+            .nav-pill-bg {
+                position: absolute;
+                top: 0.25rem;
+                bottom: 0.25rem;
+                left: 0.25rem;
+                width: 0;
+                border-radius: 10px;
+                background: linear-gradient(
+                    135deg,
+                    rgba(0, 255, 163, 0.16),
+                    rgba(56, 189, 248, 0.16)
+                );
+                border: 1px solid rgba(0, 255, 163, 0.3);
+                box-shadow: 0 0 18px rgba(0, 255, 163, 0.14);
+                transition: all 0.38s cubic-bezier(0.23, 1, 0.32, 1);
+                pointer-events: none;
+                opacity: 0;
+            }
+            .nav-links a {
+                position: relative;
+                z-index: 1;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.46rem 0.85rem;
+                border-radius: 10px;
+                font-size: 0.8rem;
+                font-weight: 500;
+                color: #a1a1aa;
+                transition:
+                    color 0.25s ease,
+                    transform 0.25s ease;
+                white-space: nowrap;
+            }
+            .nav-links a i {
+                font-size: 0.72rem;
+                opacity: 0.75;
+                transition:
+                    transform 0.3s ease,
+                    color 0.3s ease;
+            }
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #fff;
+            }
+            .nav-links a:hover i,
+            .nav-links a.active i {
+                color: #00ffa3;
+                opacity: 1;
+                transform: translateY(-1px) scale(1.1);
+            }
+            .nav-cta-group {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                flex-shrink: 0;
+            }
+            .nav-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                padding: 0.5rem 0.95rem;
+                border-radius: 11px;
+                font-size: 0.78rem;
+                font-weight: 600;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: rgba(255, 255, 255, 0.05);
+                color: #fff;
+                transition: all 0.28s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+                white-space: nowrap;
+            }
+            .nav-btn:hover {
+                transform: translateY(-2px);
+                border-color: rgba(0, 255, 163, 0.45);
+                background: rgba(0, 255, 163, 0.12);
+                box-shadow: 0 6px 20px rgba(0, 255, 163, 0.18);
+            }
+            .nav-btn.primary {
+                background: #fff;
+                color: #0a0a0a;
+                border-color: #fff;
+            }
+            .nav-btn.primary:hover {
+                background: #00ffa3;
+                border-color: #00ffa3;
+                color: #050608;
+            }
+            .nav-burger {
+                display: none;
+                width: 40px;
+                height: 40px;
+                border-radius: 11px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: rgba(255, 255, 255, 0.05);
+                color: #fff;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+            }
+            .nav-progress-bar {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 2px;
+                width: 0%;
+                background: linear-gradient(90deg, #00ffa3, #38bdf8, #a855f7);
+                box-shadow: 0 0 12px rgba(0, 255, 163, 0.65);
+                transition: width 0.08s linear;
+            }
+            /* Mobile drawer */
+            #mobileDrawer {
+                position: fixed;
+                inset: 0;
+                z-index: 9500;
+                background: rgba(5, 6, 8, 0.94);
+                backdrop-filter: blur(24px);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 1.1rem;
+                opacity: 0;
+                visibility: hidden;
+                transform: scale(0.96);
+                transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            #mobileDrawer.open {
+                opacity: 1;
+                visibility: visible;
+                transform: scale(1);
+            }
+            #mobileDrawer a,
+            #mobileDrawer button.drawer-action {
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: #e4e4e7;
+                padding: 0.6rem 1.4rem;
+                border-radius: 12px;
+                background: transparent;
+                border: 1px solid transparent;
+                transition: all 0.25s ease;
+            }
+            #mobileDrawer a:hover,
+            #mobileDrawer button.drawer-action:hover {
+                color: #00ffa3;
+                border-color: rgba(0, 255, 163, 0.3);
+                background: rgba(0, 255, 163, 0.08);
+            }
+            .drawer-close {
+                position: absolute;
+                top: 22px;
+                right: 22px;
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                background: rgba(255, 255, 255, 0.05);
+                color: #fff;
+                font-size: 1.15rem;
+            }
+
+            /* ===== RESUME MODAL VIEWER ===== */
+            #resumeModal {
+                position: fixed;
+                inset: 0;
+                z-index: 9800;
+                background: rgba(4, 5, 8, 0.84);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            #resumeModal.open {
+                opacity: 1;
+                visibility: visible;
+            }
+            .resume-dialog {
+                width: min(980px, 100%);
+                height: min(88vh, 880px);
+                background: #0d0e12;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 24px;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+                transform: translateY(20px) scale(0.97);
+                transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            #resumeModal.open .resume-dialog {
+                transform: translateY(0) scale(1);
+            }
+            .resume-toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                padding: 1rem 1.35rem;
+                background: rgba(255, 255, 255, 0.03);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .resume-toolbar-left {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            .resume-toolbar-title {
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #fff;
+            }
+            .resume-tabs {
+                display: inline-flex;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 10px;
+                padding: 0.2rem;
+                gap: 0.2rem;
+            }
+            .resume-tab {
+                padding: 0.38rem 0.8rem;
+                border-radius: 8px;
+                border: none;
+                background: transparent;
+                color: #a1a1aa;
+                font-size: 0.76rem;
+                font-weight: 600;
+                transition: all 0.2s ease;
+            }
+            .resume-tab.active {
+                background: #fff;
+                color: #0a0a0a;
+            }
+            .resume-toolbar-actions {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            .resume-body {
+                flex: 1;
+                position: relative;
+                overflow: hidden;
+                background: #14151a;
+            }
+            .resume-frame {
+                width: 100%;
+                height: 100%;
+                border: none;
+                display: block;
+            }
+            .resume-sheet-wrap {
+                display: none;
+                height: 100%;
+                overflow-y: auto;
+                padding: 2rem;
+                background: #0b0c10;
+            }
+            .resume-sheet-wrap.active {
+                display: block;
+            }
+            .resume-frame.hidden {
+                display: none;
+            }
+            .resume-sheet {
+                max-width: 820px;
+                margin: 0 auto;
+                background: #121318;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 18px;
+                padding: 2.25rem;
+                color: #e4e4e7;
+                line-height: 1.65;
+            }
+            .rs-head {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding-bottom: 1.1rem;
+                margin-bottom: 1.25rem;
+            }
+            .rs-head h2 {
+                font-size: 1.75rem;
+                font-weight: 800;
+                color: #fff;
+                letter-spacing: -0.5px;
+            }
+            .rs-meta {
+                font-size: 0.85rem;
+                color: #a1a1aa;
+                margin-top: 0.35rem;
+            }
+            .rs-sec {
+                margin-bottom: 1.35rem;
+            }
+            .rs-sec h3 {
+                font-size: 0.78rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                color: #00ffa3;
+                margin-bottom: 0.6rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                padding-bottom: 0.25rem;
+            }
+            .rs-sec p,
+            .rs-sec li {
+                font-size: 0.88rem;
+                color: #d4d4d8;
+            }
+            .rs-sec ul {
+                padding-left: 1.15rem;
+                margin-top: 0.35rem;
+            }
+            .rs-item-title {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                font-weight: 700;
+                color: #fff;
+                font-size: 0.92rem;
+                margin-top: 0.65rem;
+            }
+            .rs-item-sub {
+                font-size: 0.8rem;
+                color: #94a3b8;
             }
 
             /* LENIS */
@@ -661,6 +1461,9 @@
                 margin-top: 0.5rem;
             }
             .skills-mini span {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
                 padding: 0.35rem 0.85rem;
                 border-radius: 100px;
                 font-size: 0.78rem;
@@ -669,6 +1472,11 @@
                 color: #a1a1aa;
                 border: 1px solid rgba(255, 255, 255, 0.06);
                 transition: all 0.3s ease;
+            }
+            .skills-mini span i {
+                font-size: 0.74rem;
+                color: #fff;
+                opacity: 0.85;
             }
             .skills-mini span:hover {
                 background: rgba(255, 255, 255, 0.06);
@@ -701,7 +1509,7 @@
             /* ===== SKILLS ===== */
             .skills-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                grid-template-columns: repeat(3, 1fr);
                 gap: 1rem;
             }
             .skill-card {
@@ -717,15 +1525,40 @@
                 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
             }
             .skill-category {
-                font-size: 0.7rem;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                font-size: 0.72rem;
                 font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 2px;
                 color: #fff;
-                margin-bottom: 1rem;
+                margin-bottom: 1.1rem;
+            }
+            .skill-cat-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+                background: linear-gradient(
+                    135deg,
+                    rgba(0, 255, 163, 0.14),
+                    rgba(56, 189, 248, 0.14)
+                );
+                border: 1px solid rgba(0, 255, 163, 0.28);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.9rem;
+                color: #00ffa3;
+                flex-shrink: 0;
+                box-shadow: 0 0 16px rgba(0, 255, 163, 0.12);
+                transition: transform 0.3s ease;
+            }
+            .skill-card:hover .skill-cat-icon {
+                transform: scale(1.1) rotate(-5deg);
             }
             .skill-item {
-                margin-bottom: 0.85rem;
+                margin-bottom: 0.95rem;
             }
             .skill-item:last-child {
                 margin-bottom: 0;
@@ -734,12 +1567,39 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                margin-bottom: 0.35rem;
+                gap: 0.5rem;
+                margin-bottom: 0.4rem;
             }
             .skill-name {
-                font-size: 0.82rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.55rem;
+                font-size: 0.84rem;
                 font-weight: 500;
                 color: #fff;
+            }
+            .skill-icon {
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                color: #e4e4e7;
+                flex-shrink: 0;
+                transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            }
+            .skill-icon i.colored {
+                font-size: 1.05rem;
+            }
+            .skill-item:hover .skill-icon {
+                background: rgba(255, 255, 255, 0.11);
+                border-color: rgba(0, 255, 163, 0.38);
+                transform: scale(1.12) rotate(-4deg);
+                box-shadow: 0 4px 16px rgba(0, 255, 163, 0.16);
             }
             .skill-pct {
                 font-size: 0.72rem;
@@ -763,6 +1623,178 @@
                 width: var(--w);
             }
 
+            /* ===== FEATURED AI PROJECT SPOTLIGHT ===== */
+            .featured-project {
+                background:
+                    linear-gradient(
+                        145deg,
+                        rgba(16, 17, 22, 0.92) 0%,
+                        rgba(10, 10, 14, 0.96) 100%
+                    ),
+                    url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80")
+                        center/cover no-repeat;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 28px;
+                padding: 2.5rem;
+                margin-bottom: 2rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            }
+            .featured-project:hover {
+                border-color: rgba(255, 255, 255, 0.18);
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+            }
+            .fp-top {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                margin-bottom: 1.25rem;
+            }
+            .fp-badges {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.6rem;
+            }
+            .fp-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.35rem 0.9rem;
+                border-radius: 100px;
+                font-size: 0.72rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                background: rgba(255, 255, 255, 0.06);
+                color: #fff;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .fp-badge.status {
+                background: rgba(245, 158, 11, 0.12);
+                color: #fbbf24;
+                border-color: rgba(245, 158, 11, 0.35);
+            }
+            .fp-badge.status .dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #fbbf24;
+            }
+            .fp-title {
+                font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+                font-weight: 800;
+                letter-spacing: -1px;
+                color: #fff;
+                margin-bottom: 0.35rem;
+            }
+            .fp-subtitle {
+                font-size: 1.05rem;
+                font-weight: 500;
+                color: #d4d4d8;
+                margin-bottom: 1rem;
+            }
+            .fp-desc {
+                font-size: 0.98rem;
+                color: #a1a1aa;
+                line-height: 1.7;
+                max-width: 880px;
+                margin-bottom: 1.75rem;
+            }
+            .fp-pillars {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.9rem;
+                margin-bottom: 1.75rem;
+            }
+            .fp-pillar {
+                background: rgba(255, 255, 255, 0.025);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 16px;
+                padding: 1.15rem;
+                transition: all 0.25s ease;
+            }
+            .fp-pillar:hover {
+                background: rgba(255, 255, 255, 0.045);
+                border-color: rgba(255, 255, 255, 0.14);
+                transform: translateY(-2px);
+            }
+            .fp-pillar-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.07);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-size: 0.85rem;
+                margin-bottom: 0.75rem;
+            }
+            .fp-pillar h4 {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #fff;
+                margin-bottom: 0.3rem;
+            }
+            .fp-pillar p {
+                font-size: 0.8rem;
+                color: #a1a1aa;
+                line-height: 1.5;
+            }
+            .fp-capabilities {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.55rem 1.5rem;
+                list-style: none;
+                margin-bottom: 1.75rem;
+            }
+            .fp-capabilities li {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.55rem;
+                font-size: 0.88rem;
+                color: #d4d4d8;
+                line-height: 1.5;
+            }
+            .fp-capabilities li i {
+                color: #fff;
+                font-size: 0.7rem;
+                margin-top: 0.35rem;
+                flex-shrink: 0;
+            }
+            .fp-bottom {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.25rem;
+                padding-top: 1.25rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.07);
+            }
+            .fp-stack {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.45rem;
+            }
+            .fp-stack span {
+                padding: 0.3rem 0.75rem;
+                border-radius: 100px;
+                font-size: 0.74rem;
+                font-weight: 500;
+                background: rgba(255, 255, 255, 0.05);
+                color: #d4d4d8;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .fp-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
             /* ===== PROJECTS - FLIP CARDS ===== */
             .flip-grid {
                 display: grid;
@@ -771,7 +1803,7 @@
             }
             .flip-card {
                 perspective: 1200px;
-                height: 380px;
+                height: 390px;
             }
             .flip-card-inner {
                 position: relative;
@@ -800,11 +1832,23 @@
                 justify-content: center;
                 text-align: center;
                 overflow: hidden;
+                background-size: cover !important;
+                background-position: center !important;
             }
             .flip-front .flip-icon {
-                font-size: 4rem;
-                margin-bottom: 1.25rem;
-                opacity: 0.6;
+                width: 68px;
+                height: 68px;
+                border-radius: 18px;
+                background: rgba(10, 10, 14, 0.65);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.9rem;
+                margin-bottom: 1.1rem;
+                color: #fff;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
             }
             .flip-front .flip-cat {
                 font-size: 0.8rem;
@@ -847,13 +1891,18 @@
                 margin-bottom: 0.5rem;
             }
             .flip-back .flip-desc {
-                font-size: 0.95rem;
+                font-size: 0.88rem;
                 color: #a1a1aa;
-                line-height: 1.65;
-                margin-bottom: 0.75rem;
+                line-height: 1.6;
+                margin-bottom: 0.85rem;
                 display: -webkit-box;
                 -webkit-box-orient: vertical;
                 overflow: hidden;
+            }
+            .flip-back .flip-stack {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.35rem;
             }
             .flip-back .flip-stack span {
                 padding: 0.25rem 0.6rem;
@@ -863,6 +1912,12 @@
                 background: rgba(255, 255, 255, 0.06);
                 color: #a1a1aa;
                 border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .flip-back .flip-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.55rem;
+                margin-top: 0.75rem;
             }
             .flip-back .flip-actions .btn {
                 padding: 0.55rem 1.1rem;
@@ -1019,13 +2074,14 @@
 
             /* ===== EDUCATION ===== */
             .edu-section {
-                display: flex;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 480px));
                 justify-content: center;
+                gap: 1.25rem;
             }
             .edu-card {
-                max-width: 500px;
                 width: 100%;
-                padding: 2.5rem;
+                padding: 2.25rem;
                 text-align: center;
             }
             .edu-icon {
@@ -1037,7 +2093,7 @@
                 align-items: center;
                 justify-content: center;
                 font-size: 1.3rem;
-                color: #fff;
+                color: #0a0a0a;
                 margin: 0 auto 1.25rem;
                 box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
             }
@@ -1165,8 +2221,8 @@
                 align-items: center;
                 justify-content: center;
                 font-size: 0.65rem;
-                color: #fff;
-                font-weight: 600;
+                color: #0a0a0a;
+                font-weight: 700;
             }
             .testimonial-card footer .name {
                 font-size: 0.8rem;
@@ -1340,6 +2396,16 @@
 
             /* ===== RESPONSIVE ===== */
             @media (max-width: 1024px) {
+                .nav-links,
+                .nav-cta-group {
+                    display: none;
+                }
+                .nav-burger {
+                    display: inline-flex;
+                }
+                .hero {
+                    padding-top: 5.5rem;
+                }
                 .hero-content {
                     grid-template-columns: 1fr;
                     text-align: center;
@@ -1359,11 +2425,17 @@
                     width: 340px;
                     height: 340px;
                 }
+                .fp-pillars {
+                    grid-template-columns: repeat(2, 1fr);
+                }
                 .flip-grid {
                     grid-template-columns: repeat(2, 1fr);
                 }
                 .flip-card {
-                    height: 340px;
+                    height: 360px;
+                }
+                .skills-grid {
+                    grid-template-columns: repeat(2, 1fr);
                 }
                 .contact-grid {
                     grid-template-columns: 1fr;
@@ -1386,10 +2458,15 @@
                     font-size: 1.6rem;
                 }
                 .skills-grid {
-                    grid-template-columns: repeat(
-                        auto-fill,
-                        minmax(180px, 1fr)
-                    );
+                    grid-template-columns: 1fr;
+                }
+                .fp-pillars,
+                .fp-capabilities,
+                .edu-section {
+                    grid-template-columns: 1fr;
+                }
+                .featured-project {
+                    padding: 1.5rem;
                 }
                 .achievements-grid {
                     grid-template-columns: 1fr 1fr;
@@ -1433,6 +2510,74 @@
         </style>
     </head>
     <body>
+        <!-- ===== CYBERSECURITY PRELOADER ===== -->
+        <div id="cyberPreloader" aria-label="Loading Nitheesh Portfolio">
+            <canvas id="cyberMatrix"></canvas>
+            <canvas id="cyber3dCanvas"></canvas>
+            <div class="cyber-grid-bg"></div>
+            <div class="cyber-scanline"></div>
+            <div class="cyber-corner tl"></div>
+            <div class="cyber-corner tr"></div>
+            <div class="cyber-corner bl"></div>
+            <div class="cyber-corner br"></div>
+            <div class="cyber-hud-top">
+                <span>SEC.GATE // NITHEESH.SYS</span>
+                <span id="cyberHexClock">AUTH: SHA-256 VERIFYING</span>
+            </div>
+            <div class="cyber-center">
+                <div class="cyber-emblem">
+                    <div class="cyber-ring r1"></div>
+                    <div class="cyber-ring r2"></div>
+                    <div class="cyber-ring r3"></div>
+                    <div class="cyber-radar"></div>
+                    <div class="cyber-core">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                </div>
+                <div class="cyber-tag">
+                    <span class="pulse-dot"></span> SECURE PORTFOLIO TERMINAL
+                </div>
+                <div class="cyber-title" id="cyberTitle">NITHEESH PORTFOLIO</div>
+                <div class="cyber-sub">
+                    AI ENGINEER &bull; FULL STACK &bull; SECURITY
+                </div>
+                <div class="cyber-terminal" id="cyberTerminal">
+                    <div class="cyber-log" data-step="0">
+                        <span class="ok">[OK]</span> Initializing secure AI &amp;
+                        full-stack runtime...
+                    </div>
+                    <div class="cyber-log" data-step="1">
+                        <span class="ok">[OK]</span> Verifying repository
+                        intelligence &amp; RAG modules...
+                    </div>
+                    <div class="cyber-log" data-step="2">
+                        <span class="cyan">[TLS]</span> Handshake established
+                        &mdash; integrity <span class="ok">100%</span>
+                    </div>
+                    <div class="cyber-log" data-step="3">
+                        <span class="ok">[GRANTED]</span> Welcome to Nitheesh
+                        Kumar S Portfolio
+                    </div>
+                </div>
+                <div class="cyber-progress-wrap">
+                    <div class="cyber-progress-meta">
+                        <span id="cyberStatusLabel">DECRYPTING INTERFACE...</span>
+                        <span class="cyber-progress-pct" id="cyberPct">0%</span>
+                    </div>
+                    <div class="cyber-progress-track">
+                        <div class="cyber-progress-fill" id="cyberFill"></div>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    class="cyber-skip"
+                    id="cyberSkipBtn"
+                >
+                    Skip Intro &raquo;
+                </button>
+            </div>
+        </div>
+
         <div id="cursorGlow"></div>
 
         <div id="meshBg">
@@ -1443,6 +2588,103 @@
 
         <canvas id="particles"></canvas>
         <div id="noise"></div>
+
+        <!-- ===== 3D GLASS MENU BAR ===== -->
+        <nav id="mainNav" aria-label="Primary Navigation">
+            <div class="nav-inner">
+                <a href="#hero" class="nav-brand">
+                    <span class="nav-brand-orb">NK</span>
+                    <span>Nitheesh</span>
+                    <span class="nav-brand-tag">AI // SEC</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <div class="nav-pill-bg" id="navPillBg"></div>
+                    <li>
+                        <a href="#about"
+                            ><i class="fas fa-user-astronaut"></i> About</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#skills"
+                            ><i class="fas fa-microchip"></i> Tech Stack</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#projects"
+                            ><i class="fas fa-diagram-project"></i> Projects</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#experience"
+                            ><i class="fas fa-briefcase"></i> Experience</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#achievements"
+                            ><i class="fas fa-trophy"></i> Awards</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#contact"
+                            ><i class="fas fa-paper-plane"></i> Contact</a
+                        >
+                    </li>
+                </ul>
+                <div class="nav-cta-group">
+                    <button
+                        type="button"
+                        class="nav-btn"
+                        data-open-resume
+                        data-magnetic
+                    >
+                        <i class="fas fa-eye"></i> Show Resume
+                    </button>
+                    <a
+                        href="Nitheesh_Kumar_S_Resume.pdf"
+                        download="Nitheesh_Kumar_S_Resume.pdf"
+                        class="nav-btn primary"
+                        data-magnetic
+                    >
+                        <i class="fas fa-download"></i> CV
+                    </a>
+                </div>
+                <button
+                    type="button"
+                    class="nav-burger"
+                    id="navBurger"
+                    aria-label="Open Menu"
+                >
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="nav-progress-bar" id="navProgress"></div>
+        </nav>
+
+        <div id="mobileDrawer" aria-hidden="true">
+            <button
+                type="button"
+                class="drawer-close"
+                id="drawerClose"
+                aria-label="Close Menu"
+            >
+                <i class="fas fa-times"></i>
+            </button>
+            <a href="#about">About</a>
+            <a href="#skills">Tech Stack</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#achievements">Awards</a>
+            <a href="#contact">Contact</a>
+            <button type="button" class="drawer-action" data-open-resume>
+                <i class="fas fa-eye"></i> Show Resume
+            </button>
+            <a
+                href="Nitheesh_Kumar_S_Resume.pdf"
+                download="Nitheesh_Kumar_S_Resume.pdf"
+            >
+                <i class="fas fa-file-arrow-down"></i> Download Resume
+            </a>
+        </div>
 
         <!-- ===== HERO ===== -->
         <section class="hero" id="hero">
@@ -1458,9 +2700,9 @@
                         <div class="hero-role" id="typingRole"></div>
                     </div>
                     <p class="hero-desc">
-                        Building secure and intelligent systems with modern web
-                        technologies &mdash; turning complex problems into
-                        elegant, performant solutions.
+                        AI-focused Full Stack Developer building intelligent,
+                        production-ready applications with Python, FastAPI,
+                        OpenAI API, TensorFlow, React, and MongoDB.
                     </p>
                     <div class="hero-actions">
                         <a
@@ -1468,6 +2710,22 @@
                             class="btn btn-primary"
                             data-magnetic
                             ><i class="fas fa-arrow-right"></i> View Projects</a
+                        >
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-open-resume
+                            data-magnetic
+                        >
+                            <i class="fas fa-file-lines"></i> Show Resume
+                        </button>
+                        <a
+                            href="Nitheesh_Kumar_S_Resume.pdf"
+                            download="Nitheesh_Kumar_S_Resume.pdf"
+                            class="btn btn-secondary"
+                            data-magnetic
+                            ><i class="fas fa-file-arrow-down"></i> Download
+                            Resume</a
                         >
                         <a
                             href="#contact"
@@ -1509,23 +2767,23 @@
                         <div class="bento-card story reveal reveal-d1">
                             <div class="card-label">Personal Story</div>
                             <p class="story-text">
-                                <strong>Motivated UI/UX Designer</strong>
-                                passionate about designing seamless and
-                                meaningful digital experiences that solve
-                                real-world problems.
+                                <strong>AI-focused Full Stack Developer</strong>
+                                with hands-on experience building AI-integrated
+                                applications using Python, OpenAI API,
+                                TensorFlow, Node.js, React, and MongoDB.
                             </p>
                             <p class="story-text">
-                                Combining creativity with
-                                <strong>user-centered thinking,</strong>
-                                I focus on creating intuitive interfaces,
-                                engaging interactions, and visually compelling
-                                designs that enhance usability and user
-                                satisfaction.
+                                Skilled in designing
+                                <strong>scalable REST APIs</strong> and
+                                database-backed backend systems, and in applying
+                                machine learning, RAG, and data analytics to
+                                real-world engineering problems.
                             </p>
                             <p class="story-text">
-                                Always learning, experimenting, and refining my
-                                craft to build products that are both beautiful
-                                and functional.
+                                Focused on LLM and AI-agent engineering,
+                                combining clean system architecture, application
+                                security, and structured, collaborative
+                                software delivery.
                             </p>
                         </div>
                         <div class="bento-card stats-row reveal reveal-d2">
@@ -1533,7 +2791,7 @@
                             <div class="stats-inner">
                                 <div class="stat-item">
                                     <div class="stat-num">
-                                        <span class="count-num" data-target="3"
+                                        <span class="count-num" data-target="10"
                                             >0</span
                                         >+
                                     </div>
@@ -1541,7 +2799,7 @@
                                 </div>
                                 <div class="stat-item">
                                     <div class="stat-num">
-                                        <span class="count-num" data-target="5"
+                                        <span class="count-num" data-target="15"
                                             >0</span
                                         >+
                                     </div>
@@ -1565,23 +2823,25 @@
                         >
                             <div class="card-label">Core Competencies</div>
                             <div class="skills-mini">
-                                <span>Full-Stack Development</span>
-                                <span>AI/ML</span>
-                                <span>Problem Solving</span>
-                                <span>Clean Code</span>
-                                <span>Cybersecurity</span>
-                                <span>UI/UX Design</span>
+                                <span><i class="fas fa-layer-group"></i> Full-Stack Development</span>
+                                <span><i class="fas fa-brain"></i> RAG &amp; LLM Integration</span>
+                                <span><i class="fas fa-microchip"></i> Machine Learning &amp; CNN</span>
+                                <span><i class="fas fa-bolt"></i> FastAPI &amp; REST APIs</span>
+                                <span><i class="fas fa-sitemap"></i> Tree-sitter &amp; Code Intelligence</span>
+                                <span><i class="fas fa-shield-halved"></i> Application Security (JWT/RBAC)</span>
+                                <span><i class="fas fa-chart-line"></i> Data Analytics</span>
+                                <span><i class="fab fa-docker"></i> Docker &amp; Cloud Deployment</span>
                             </div>
                         </div>
                         <div class="bento-card reveal reveal-d4">
-                            <div class="card-label">Design Philosophy</div>
+                            <div class="card-label">Engineering Philosophy</div>
                             <div class="bento-extra">
                                 <i class="fas fa-bolt"></i>
                                 <p>
-                                    I believe in building systems that are not
-                                    only functional but also intuitive, secure,
-                                    and a pleasure to use. Every line of code
-                                    should serve a purpose.
+                                    I build grounded, evidence-based AI and
+                                    full-stack systems that are reliable,
+                                    secure, and intuitive &mdash; turning
+                                    complex workflows into clean software.
                                 </p>
                             </div>
                         </div>
@@ -1602,11 +2862,41 @@
                 </div>
                 <div class="skills-grid">
                     <div class="skill-card reveal reveal-d1">
-                        <div class="skill-category">Frontend</div>
+                        <div class="skill-category">
+                            <span class="skill-cat-icon"
+                                ><i class="fas fa-brain"></i
+                            ></span>
+                            AI / ML &amp; Generative AI
+                        </div>
                         <div class="skill-item">
                             <div class="skill-head">
-                                <span class="skill-name">React</span
-                                ><span class="skill-pct">90%</span>
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="fas fa-diagram-project"
+                                            style="color: #00ffa3"
+                                        ></i
+                                    ></span>
+                                    RAG, LLMs &amp; LangGraph</span
+                                >
+                                <span class="skill-pct">88%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="fas fa-wand-magic-sparkles"
+                                            style="color: #38bdf8"
+                                        ></i
+                                    ></span>
+                                    OpenAI API &amp; Prompt Eng.</span
+                                >
+                                <span class="skill-pct">90%</span>
                             </div>
                             <div class="skill-track">
                                 <div class="skill-fill" data-w="90"></div>
@@ -1614,8 +2904,111 @@
                         </div>
                         <div class="skill-item">
                             <div class="skill-head">
-                                <span class="skill-name">HTML/CSS/JS</span
-                                ><span class="skill-pct">92%</span>
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-tensorflow-original colored"
+                                        ></i
+                                    ></span>
+                                    TensorFlow / CNN / Scikit-learn</span
+                                >
+                                <span class="skill-pct">84%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="84"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-card reveal reveal-d2">
+                        <div class="skill-category">
+                            <span class="skill-cat-icon"
+                                ><i class="fas fa-code"></i
+                            ></span>
+                            Languages
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-python-plain colored"
+                                        ></i
+                                    ></span>
+                                    Python</span
+                                >
+                                <span class="skill-pct">88%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-typescript-plain colored"
+                                        ></i
+                                    ></span>
+                                    JavaScript / TypeScript</span
+                                >
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-java-plain colored"
+                                        ></i
+                                    ></span>
+                                    Java (OOPS &amp; DSA)</span
+                                >
+                                <span class="skill-pct">82%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="82"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-card reveal reveal-d3">
+                        <div class="skill-category">
+                            <span class="skill-cat-icon"
+                                ><i class="fas fa-palette"></i
+                            ></span>
+                            Frontend
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-react-original colored"
+                                        ></i
+                                    ></span>
+                                    React.js</span
+                                >
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-html5-plain colored"
+                                        ></i
+                                    ></span>
+                                    HTML5 / CSS3 / JS</span
+                                >
+                                <span class="skill-pct">92%</span>
                             </div>
                             <div class="skill-track">
                                 <div class="skill-fill" data-w="92"></div>
@@ -1623,82 +3016,170 @@
                         </div>
                         <div class="skill-item">
                             <div class="skill-head">
-                                <span class="skill-name">Tailwind CSS</span
-                                ><span class="skill-pct">88%</span>
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-tailwindcss-original colored"
+                                        ></i
+                                    ></span>
+                                    Tailwind CSS</span
+                                >
+                                <span class="skill-pct">88%</span>
                             </div>
                             <div class="skill-track">
                                 <div class="skill-fill" data-w="88"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-card reveal reveal-d2">
-                        <div class="skill-category">Backend</div>
-                        <div class="skill-item">
-                            <div class="skill-head">
-                                <span class="skill-name">Node.js / Express</span
-                                ><span class="skill-pct">85%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-w="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-head">
-                                <span class="skill-name">Java</span
-                                ><span class="skill-pct">82%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-w="82"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-head">
-                                <span class="skill-name">Python</span
-                                ><span class="skill-pct">78%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-w="78"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-card reveal reveal-d3">
-                        <div class="skill-category">UI &amp; UX</div>
-                        <div class="skill-item">
-                            <div class="skill-head">
-                                <span class="skill-name">Figma</span
-                                ><span class="skill-pct">90%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-w="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-head">
-                                <span class="skill-name"
-                                    >Wireframing / Prototyping</span
-                                ><span class="skill-pct">88%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-w="88"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-head">
-                                <span class="skill-name"
-                                    >User Research / Testing</span
-                                ><span class="skill-pct">82%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-w="82"></div>
                             </div>
                         </div>
                     </div>
                     <div class="skill-card reveal reveal-d4">
-                        <div class="skill-category">Tools &amp; Platforms</div>
+                        <div class="skill-category">
+                            <span class="skill-cat-icon"
+                                ><i class="fas fa-server"></i
+                            ></span>
+                            Backend &amp; Code Intel
+                        </div>
                         <div class="skill-item">
                             <div class="skill-head">
-                                <span class="skill-name">Git / GitHub</span
-                                ><span class="skill-pct">90%</span>
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-fastapi-plain colored"
+                                        ></i
+                                    ></span>
+                                    FastAPI / REST APIs</span
+                                >
+                                <span class="skill-pct">86%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="86"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-nodejs-plain colored"
+                                        ></i
+                                    ></span>
+                                    Node.js / Express.js</span
+                                >
+                                <span class="skill-pct">88%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="fas fa-sitemap"
+                                            style="color: #a855f7"
+                                        ></i
+                                    ></span>
+                                    Tree-sitter / AST / Graphs</span
+                                >
+                                <span class="skill-pct">80%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-card reveal reveal-d5">
+                        <div class="skill-category">
+                            <span class="skill-cat-icon"
+                                ><i class="fas fa-database"></i
+                            ></span>
+                            Databases &amp; Retrieval
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-mongodb-plain colored"
+                                        ></i
+                                    ></span>
+                                    MongoDB &amp; Atlas Vector Search</span
+                                >
+                                <span class="skill-pct">88%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-postgresql-plain colored"
+                                        ></i
+                                    ></span>
+                                    SQL / PostgreSQL</span
+                                >
+                                <span class="skill-pct">84%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="84"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="fas fa-magnifying-glass"
+                                            style="color: #fbbf24"
+                                        ></i
+                                    ></span>
+                                    Embeddings &amp; Hybrid Search</span
+                                >
+                                <span class="skill-pct">82%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="82"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-card reveal reveal-d6">
+                        <div class="skill-category">
+                            <span class="skill-cat-icon"
+                                ><i class="fas fa-shield-halved"></i
+                            ></span>
+                            Security, Tools &amp; Deploy
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="fas fa-lock"
+                                            style="color: #00ffa3"
+                                        ></i
+                                    ></span>
+                                    JWT / OAuth / RBAC Security</span
+                                >
+                                <span class="skill-pct">85%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" data-w="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-head">
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-git-plain colored"
+                                        ></i
+                                    ></span>
+                                    Git / GitHub / Postman / JSON</span
+                                >
+                                <span class="skill-pct">90%</span>
                             </div>
                             <div class="skill-track">
                                 <div class="skill-fill" data-w="90"></div>
@@ -1706,20 +3187,18 @@
                         </div>
                         <div class="skill-item">
                             <div class="skill-head">
-                                <span class="skill-name">Firebase</span
-                                ><span class="skill-pct">75%</span>
+                                <span class="skill-name"
+                                    ><span class="skill-icon"
+                                        ><i
+                                            class="devicon-docker-plain colored"
+                                        ></i
+                                    ></span>
+                                    Docker / Vercel / Render</span
+                                >
+                                <span class="skill-pct">82%</span>
                             </div>
                             <div class="skill-track">
-                                <div class="skill-fill" data-w="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-head">
-                                <span class="skill-name">REST APIs</span
-                                ><span class="skill-pct">85%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-w="85"></div>
+                                <div class="skill-fill" data-w="82"></div>
                             </div>
                         </div>
                     </div>
@@ -1734,12 +3213,143 @@
                     <div class="section-marker"><span></span> Projects</div>
                     <h2 class="section-title">Featured <em>Work</em></h2>
                     <p class="section-sub">
-                        Real-world projects I've designed and built from the
-                        ground up.
+                        AI engineering platforms, full-stack systems, and
+                        real-world products from my resume &amp; GitHub.
                     </p>
                 </div>
 
+                <!-- FLAGSHIP AI PROJECT: REPOINTEL AI -->
+                <div class="featured-project reveal reveal-d1">
+                    <div class="fp-top">
+                        <div class="fp-badges">
+                            <span class="fp-badge"
+                                ><i class="fas fa-brain"></i> Featured Project
+                                &bull; AI / Full Stack</span
+                            >
+                            <span class="fp-badge status"
+                                ><span class="dot"></span> In Development</span
+                            >
+                        </div>
+                    </div>
+                    <h3 class="fp-title">REPOINTEL AI</h3>
+                    <div class="fp-subtitle">
+                        Agentic RAG Platform for GitHub Repository Intelligence
+                    </div>
+                    <p class="fp-desc">
+                        An AI-powered repository intelligence platform that
+                        combines Retrieval-Augmented Generation (RAG), Large
+                        Language Models (LLMs), and Machine Learning to help
+                        developers understand complex codebases, investigate
+                        bugs, trace cross-file dependencies, analyze pull
+                        requests, and identify engineering risks with verified
+                        file and line-level citations.
+                    </p>
+
+                    <div class="fp-pillars">
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h4>Repository AI Assistant</h4>
+                            <p>
+                                Ask questions and receive code-grounded answers
+                                with verified file &amp; line-span citations.
+                            </p>
+                        </div>
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h4>Architecture Intelligence</h4>
+                            <p>
+                                Explore modules, Tree-sitter AST symbols, and
+                                cross-file dependency graphs.
+                            </p>
+                        </div>
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <h4>Bug Investigation</h4>
+                            <p>
+                                Trace errors and stack traces across frontend,
+                                backend, and commit history.
+                            </p>
+                        </div>
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Engineering Risk Analytics</h4>
+                            <p>
+                                Explainable Scikit-learn defect-risk scoring and
+                                PR blast-radius impact analysis.
+                            </p>
+                        </div>
+                    </div>
+
+                    <ul class="fp-capabilities">
+                        <li>
+                            <i class="fas fa-check"></i> Code-aware RAG using
+                            Tree-sitter ingestion, semantic chunking, hybrid
+                            retrieval, and MongoDB Atlas Vector Search
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i> Multi-step LangGraph
+                            agent workflow with prompt-injection guarding and
+                            citation verification
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i> Repository exploration,
+                            dependency tracing, bug investigation, and pull
+                            request impact analysis
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i> Full-stack Python
+                            FastAPI + React/TypeScript architecture with secure
+                            GitHub integration &amp; Docker
+                        </li>
+                    </ul>
+
+                    <div class="fp-bottom">
+                        <div class="fp-stack">
+                            <span>React</span>
+                            <span>TypeScript</span>
+                            <span>FastAPI</span>
+                            <span>Python</span>
+                            <span>MongoDB Atlas</span>
+                            <span>Vector Search</span>
+                            <span>LLM</span>
+                            <span>RAG</span>
+                            <span>LangGraph</span>
+                            <span>Tree-sitter</span>
+                            <span>Scikit-learn</span>
+                            <span>Docker</span>
+                        </div>
+                        <div class="fp-actions">
+                            <a
+                                href="https://github.com/nnitheesh863-maker/Repointel-Ai"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-primary"
+                                data-magnetic
+                                ><i class="fab fa-github"></i> GitHub Repo</a
+                            >
+                            <a
+                                href="https://repointel-ai.vercel.app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-secondary"
+                                data-magnetic
+                                ><i class="fas fa-external-link-alt"></i> Live
+                                Preview</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
                 <div class="flip-grid">
+                    <!-- 1. AssetFlow -->
                     <div class="flip-card reveal reveal-d1">
                         <div class="flip-card-inner">
                             <div
@@ -1747,16 +3357,81 @@
                                 style="
                                     background:
                                         linear-gradient(
-                                            135deg,
-                                            rgba(0, 0, 0, 0.55),
-                                            rgba(0, 0, 0, 0.3)
+                                            160deg,
+                                            rgba(10, 10, 14, 0.58),
+                                            rgba(10, 10, 14, 0.88)
                                         ),
-                                        url(&quot;https://envii.co.uk/cdn/shop/files/1285.jpg?v=1740500632&width=1500&quot;)
+                                        url(&quot;https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80&quot;)
+                                            center/cover;
+                                "
+                            >
+                                <i class="fas fa-boxes-stacked flip-icon"></i>
+                                <div class="flip-cat">
+                                    Full Stack &bull; Enterprise
+                                </div>
+                                <div class="flip-title">
+                                    AssetFlow &mdash; Asset Management
+                                </div>
+                                <div class="flip-hint">Hover to explore</div>
+                            </div>
+                            <div class="flip-back">
+                                <div>
+                                    <div class="flip-cat">
+                                        Jun 2025 &ndash; Aug 2025 &bull;
+                                        Odoo Hackathon
+                                    </div>
+                                    <div class="flip-title">
+                                        AssetFlow &mdash; Enterprise Asset
+                                        System
+                                    </div>
+                                    <div class="flip-desc">
+                                        Full-stack asset &amp; resource
+                                        management platform with JWT auth,
+                                        role-based dashboards (Admin, Manager,
+                                        Employee), maintenance scheduling,
+                                        approval workflows, and Recharts
+                                        analytics.
+                                    </div>
+                                    <div class="flip-stack">
+                                        <span>React</span
+                                        ><span>TypeScript</span
+                                        ><span>Node.js</span
+                                        ><span>Express</span
+                                        ><span>MongoDB</span><span>JWT</span>
+                                    </div>
+                                </div>
+                                <div class="flip-actions">
+                                    <a
+                                        href="https://github.com/nnitheesh863-maker/asset-odoo"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-primary"
+                                        data-magnetic
+                                        ><i class="fab fa-github"></i> Source</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Crop Disease Detection System -->
+                    <div class="flip-card reveal reveal-d2">
+                        <div class="flip-card-inner">
+                            <div
+                                class="flip-front"
+                                style="
+                                    background:
+                                        linear-gradient(
+                                            160deg,
+                                            rgba(10, 10, 14, 0.52),
+                                            rgba(10, 10, 14, 0.88)
+                                        ),
+                                        url(&quot;https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80&quot;)
                                             center/cover;
                                 "
                             >
                                 <i class="fas fa-seedling flip-icon"></i>
-                                <div class="flip-cat">Full Stack &bull; AI</div>
+                                <div class="flip-cat">AI / ML &bull; Full Stack</div>
                                 <div class="flip-title">
                                     Crop Disease Detection System
                                 </div>
@@ -1765,26 +3440,90 @@
                             <div class="flip-back">
                                 <div>
                                     <div class="flip-cat">
-                                        Full Stack &bull; AI
+                                        Jan 2025 &ndash; Apr 2025 &bull; AI / ML
                                     </div>
                                     <div class="flip-title">
                                         Crop Disease Detection System
                                     </div>
                                     <div class="flip-desc">
-                                        AI-powered web application for detecting
-                                        crop diseases through image analysis,
-                                        with real-time diagnostics, NDVI health
-                                        analysis, and PDF report generation.
+                                        AI-based crop disease detection using
+                                        TensorFlow CNN models (MobileNetV2),
+                                        NDVI vegetation index analysis, user
+                                        prediction history tracking, treatment
+                                        suggestions, and PDF reports.
                                     </div>
                                     <div class="flip-stack">
-                                        <span>React</span><span>Tailwind</span
-                                        ><span>Node.js</span><span>Express</span
+                                        <span>Python</span
+                                        ><span>TensorFlow</span
+                                        ><span>CNN</span><span>React</span
+                                        ><span>Node.js</span
                                         ><span>MongoDB</span>
                                     </div>
                                 </div>
                                 <div class="flip-actions">
                                     <a
-                                        href="https://github.com/nnitheesh863-maker"
+                                        href="https://github.com/nnitheesh863-maker/crop-disease"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-primary"
+                                        data-magnetic
+                                        ><i class="fab fa-github"></i> Source</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. PeelVision AI -->
+                    <div class="flip-card reveal reveal-d3">
+                        <div class="flip-card-inner">
+                            <div
+                                class="flip-front"
+                                style="
+                                    background:
+                                        linear-gradient(
+                                            160deg,
+                                            rgba(10, 10, 14, 0.55),
+                                            rgba(10, 10, 14, 0.88)
+                                        ),
+                                        url(&quot;https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80&quot;)
+                                            center/cover;
+                                "
+                            >
+                                <i class="fas fa-eye flip-icon"></i>
+                                <div class="flip-cat">
+                                    Computer Vision &bull; SIH 2026
+                                </div>
+                                <div class="flip-title">PeelVision AI</div>
+                                <div class="flip-hint">Hover to explore</div>
+                            </div>
+                            <div class="flip-back">
+                                <div>
+                                    <div class="flip-cat">
+                                        Computer Vision &bull; SIH 2026
+                                    </div>
+                                    <div class="flip-title">
+                                        PeelVision AI &mdash; Quality Platform
+                                    </div>
+                                    <div class="flip-desc">
+                                        Agricultural computer vision &amp;
+                                        post-harvest quality assessment platform
+                                        using YOLO11n pathology diagnosis, APMC
+                                        AGMARKNET grading, agronomic
+                                        prescriptions, and digital certificates.
+                                    </div>
+                                    <div class="flip-stack">
+                                        <span>YOLO11n</span
+                                        ><span>React 19</span
+                                        ><span>TypeScript</span
+                                        ><span>Node.js</span
+                                        ><span>PostgreSQL</span
+                                        ><span>Prisma</span>
+                                    </div>
+                                </div>
+                                <div class="flip-actions">
+                                    <a
+                                        href="https://github.com/nnitheesh863-maker/sihh"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="btn btn-primary"
@@ -1792,7 +3531,9 @@
                                         ><i class="fab fa-github"></i> Source</a
                                     >
                                     <a
-                                        href="#"
+                                        href="https://sihh-backend-nu.vercel.app"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         class="btn btn-secondary"
                                         data-magnetic
                                         ><i
@@ -1805,18 +3546,166 @@
                         </div>
                     </div>
 
-                    <div class="flip-card reveal reveal-d3">
+                    <!-- 4. Couture Intelligence -->
+                    <div class="flip-card reveal reveal-d4">
                         <div class="flip-card-inner">
                             <div
                                 class="flip-front"
                                 style="
                                     background:
                                         linear-gradient(
-                                            135deg,
-                                            rgba(0, 0, 0, 0.55),
-                                            rgba(0, 0, 0, 0.3)
+                                            160deg,
+                                            rgba(10, 10, 14, 0.55),
+                                            rgba(10, 10, 14, 0.88)
                                         ),
-                                        url(&quot;https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuivd8QIQ88bACJxgDSs0BNPipd-0l1dKBdg&s&quot;)
+                                        url(&quot;https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80&quot;)
+                                            center/cover;
+                                "
+                            >
+                                <i class="fas fa-industry flip-icon"></i>
+                                <div class="flip-cat">
+                                    AI &bull; Smart Manufacturing
+                                </div>
+                                <div class="flip-title">
+                                    Couture Intelligence MES
+                                </div>
+                                <div class="flip-hint">Hover to explore</div>
+                            </div>
+                            <div class="flip-back">
+                                <div>
+                                    <div class="flip-cat">
+                                        AI &bull; Smart Manufacturing
+                                    </div>
+                                    <div class="flip-title">
+                                        Couture Intelligence &mdash; Garment MES
+                                    </div>
+                                    <div class="flip-desc">
+                                        AI-powered Garment Manufacturing
+                                        Execution System with a multilingual
+                                        voice assistant for shop-floor
+                                        operators, AI line balancing, bottleneck
+                                        detection, and real-time Socket.IO
+                                        updates.
+                                    </div>
+                                    <div class="flip-stack">
+                                        <span>React</span><span>Node.js</span
+                                        ><span>Python Flask</span
+                                        ><span>MongoDB</span
+                                        ><span>Socket.IO</span
+                                        ><span>Docker</span>
+                                    </div>
+                                </div>
+                                <div class="flip-actions">
+                                    <a
+                                        href="https://github.com/nnitheesh863-maker/garment-latest"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-primary"
+                                        data-magnetic
+                                        ><i class="fab fa-github"></i> Source</a
+                                    >
+                                    <a
+                                        href="https://garment-latest.vercel.app"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-secondary"
+                                        data-magnetic
+                                        ><i
+                                            class="fas fa-external-link-alt"
+                                        ></i>
+                                        Live</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. PeoplePay360 -->
+                    <div class="flip-card reveal reveal-d5">
+                        <div class="flip-card-inner">
+                            <div
+                                class="flip-front"
+                                style="
+                                    background:
+                                        linear-gradient(
+                                            160deg,
+                                            rgba(10, 10, 14, 0.55),
+                                            rgba(10, 10, 14, 0.88)
+                                        ),
+                                        url(&quot;https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80&quot;)
+                                            center/cover;
+                                "
+                            >
+                                <i class="fas fa-wallet flip-icon"></i>
+                                <div class="flip-cat">
+                                    Full Stack &bull; Enterprise HR
+                                </div>
+                                <div class="flip-title">
+                                    PeoplePay360 &mdash; HR &amp; Payroll
+                                </div>
+                                <div class="flip-hint">Hover to explore</div>
+                            </div>
+                            <div class="flip-back">
+                                <div>
+                                    <div class="flip-cat">
+                                        Full Stack &bull; Enterprise HR
+                                    </div>
+                                    <div class="flip-title">
+                                        PeoplePay360 &mdash; HR &amp; Payroll
+                                    </div>
+                                    <div class="flip-desc">
+                                        Modern enterprise HR &amp; intelligent
+                                        payroll platform built with React,
+                                        TypeScript, Express, PostgreSQL, JWT
+                                        authentication, PDFKit payslips, and
+                                        Recharts dashboards.
+                                    </div>
+                                    <div class="flip-stack">
+                                        <span>React</span
+                                        ><span>TypeScript</span
+                                        ><span>Express</span
+                                        ><span>PostgreSQL</span
+                                        ><span>JWT</span><span>Recharts</span>
+                                    </div>
+                                </div>
+                                <div class="flip-actions">
+                                    <a
+                                        href="https://github.com/nnitheesh863-maker/payroll-1"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-primary"
+                                        data-magnetic
+                                        ><i class="fab fa-github"></i> Source</a
+                                    >
+                                    <a
+                                        href="https://payroll-1-gilt.vercel.app"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-secondary"
+                                        data-magnetic
+                                        ><i
+                                            class="fas fa-external-link-alt"
+                                        ></i>
+                                        Live</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. College Management ERP System -->
+                    <div class="flip-card reveal reveal-d6">
+                        <div class="flip-card-inner">
+                            <div
+                                class="flip-front"
+                                style="
+                                    background:
+                                        linear-gradient(
+                                            160deg,
+                                            rgba(10, 10, 14, 0.55),
+                                            rgba(10, 10, 14, 0.88)
+                                        ),
+                                        url(&quot;https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80&quot;)
                                             center/cover;
                                 "
                             >
@@ -1825,7 +3714,7 @@
                                     Full Stack &bull; System Design
                                 </div>
                                 <div class="flip-title">
-                                    College Management System
+                                    College Management ERP
                                 </div>
                                 <div class="flip-hint">Hover to explore</div>
                             </div>
@@ -1835,31 +3724,36 @@
                                         Full Stack &bull; System Design
                                     </div>
                                     <div class="flip-title">
-                                        College Management System
+                                        College Management ERP System
                                     </div>
                                     <div class="flip-desc">
-                                        Comprehensive management platform for
-                                        student and faculty administration with
-                                        automated attendance, exam scheduling,
-                                        and role-based dashboards.
+                                        Role-based Student &amp; Faculty ERP
+                                        with live attendance tracking, fee
+                                        invoicing, academic performance
+                                        analytics, timetables, leave workflows,
+                                        and Playwright E2E tests.
                                     </div>
                                     <div class="flip-stack">
-                                        <span>Java</span><span>Node.js</span
+                                        <span>React</span><span>Node.js</span
+                                        ><span>Express</span
                                         ><span>MongoDB</span
-                                        ><span>Full Stack</span>
+                                        ><span>Tailwind CSS</span
+                                        ><span>Playwright</span>
                                     </div>
                                 </div>
                                 <div class="flip-actions">
                                     <a
-                                        href="https://github.com/nnitheesh863-maker"
+                                        href="https://github.com/nnitheesh863-maker/college-management-final"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="btn btn-secondary"
+                                        class="btn btn-primary"
                                         data-magnetic
                                         ><i class="fab fa-github"></i> Source</a
                                     >
                                     <a
-                                        href="#"
+                                        href="https://college-management-final-frontend.vercel.app"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         class="btn btn-secondary"
                                         data-magnetic
                                         ><i
@@ -1872,63 +3766,194 @@
                         </div>
                     </div>
 
-                    <div class="flip-card reveal reveal-d5">
+                    <!-- 7. AI Personal Device Assistant -->
+                    <div class="flip-card reveal reveal-d1">
                         <div class="flip-card-inner">
                             <div
                                 class="flip-front"
                                 style="
                                     background:
                                         linear-gradient(
-                                            135deg,
-                                            rgba(0, 0, 0, 0.55),
-                                            rgba(0, 0, 0, 0.3)
+                                            160deg,
+                                            rgba(10, 10, 14, 0.55),
+                                            rgba(10, 10, 14, 0.88)
                                         ),
-                                        url(&quot;https://assets.hackquest.io/hackathons/projects/logo/eVeMTi4XXX1h3P-ARaIcs.png&quot;)
+                                        url(&quot;https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80&quot;)
                                             center/cover;
                                 "
                             >
-                                <i class="fas fa-shield-alt flip-icon"></i>
+                                <i class="fas fa-robot flip-icon"></i>
                                 <div class="flip-cat">
-                                    Security &bull; Cybersecurity
+                                    AI Agents &bull; Cross-Platform
                                 </div>
-                                <div class="flip-title">Phish Guard</div>
+                                <div class="flip-title">
+                                    AI Personal Device Assistant
+                                </div>
                                 <div class="flip-hint">Hover to explore</div>
                             </div>
                             <div class="flip-back">
                                 <div>
                                     <div class="flip-cat">
-                                        Security &bull; Cybersecurity
+                                        AI Agents &bull; Cross-Platform
                                     </div>
-                                    <div class="flip-title">Phish Guard</div>
+                                    <div class="flip-title">
+                                        AI Personal Device Assistant
+                                    </div>
                                     <div class="flip-desc">
-                                        Advanced phishing detection system that
-                                        analyzes URL patterns and malicious
-                                        indicators, providing real-time warnings
-                                        to protect users from cyber threats.
+                                        Cross-device intelligent orchestration
+                                        connecting a Windows desktop agent,
+                                        Android mobile client, and web frontend
+                                        via a containerized Node.js backend.
                                     </div>
                                     <div class="flip-stack">
-                                        <span>Java</span><span>Node.js</span
-                                        ><span>MongoDB</span
-                                        ><span>Security</span>
+                                        <span>JavaScript</span
+                                        ><span>Kotlin</span><span>Node.js</span
+                                        ><span>Android</span
+                                        ><span>Docker</span>
                                     </div>
                                 </div>
                                 <div class="flip-actions">
                                     <a
-                                        href="https://github.com/nnitheesh863-maker"
+                                        href="https://github.com/nnitheesh863-maker/Ai-assistant"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="btn btn-secondary"
+                                        class="btn btn-primary"
+                                        data-magnetic
+                                        ><i class="fab fa-github"></i> Source</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Razorpay Finance Controller -->
+                    <div class="flip-card reveal reveal-d2">
+                        <div class="flip-card-inner">
+                            <div
+                                class="flip-front"
+                                style="
+                                    background:
+                                        linear-gradient(
+                                            160deg,
+                                            rgba(10, 10, 14, 0.55),
+                                            rgba(10, 10, 14, 0.88)
+                                        ),
+                                        url(&quot;https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80&quot;)
+                                            center/cover;
+                                "
+                            >
+                                <i class="fas fa-credit-card flip-icon"></i>
+                                <div class="flip-cat">
+                                    FinTech &bull; Full Stack
+                                </div>
+                                <div class="flip-title">
+                                    Razorpay Finance Controller
+                                </div>
+                                <div class="flip-hint">Hover to explore</div>
+                            </div>
+                            <div class="flip-back">
+                                <div>
+                                    <div class="flip-cat">
+                                        FinTech &bull; Full Stack
+                                    </div>
+                                    <div class="flip-title">
+                                        Razorpay Finance Controller
+                                    </div>
+                                    <div class="flip-desc">
+                                        TypeScript full-stack financial control
+                                        and payment management system featuring
+                                        React Query state management, schema
+                                        validation, and Dockerized backend
+                                        services.
+                                    </div>
+                                    <div class="flip-stack">
+                                        <span>TypeScript</span
+                                        ><span>React</span
+                                        ><span>React Query</span
+                                        ><span>Tailwind</span
+                                        ><span>Docker</span>
+                                    </div>
+                                </div>
+                                <div class="flip-actions">
+                                    <a
+                                        href="https://github.com/nnitheesh863-maker/Razorpay-FinanceController-"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-primary"
                                         data-magnetic
                                         ><i class="fab fa-github"></i> Source</a
                                     >
                                     <a
-                                        href="#"
+                                        href="https://razorpay-finance-controller.vercel.app"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         class="btn btn-secondary"
                                         data-magnetic
                                         ><i
                                             class="fas fa-external-link-alt"
                                         ></i>
                                         Live</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 9. Indoor AR Navigation -->
+                    <div class="flip-card reveal reveal-d3">
+                        <div class="flip-card-inner">
+                            <div
+                                class="flip-front"
+                                style="
+                                    background:
+                                        linear-gradient(
+                                            160deg,
+                                            rgba(10, 10, 14, 0.55),
+                                            rgba(10, 10, 14, 0.88)
+                                        ),
+                                        url(&quot;https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=900&q=80&quot;)
+                                            center/cover;
+                                "
+                            >
+                                <i class="fas fa-location-arrow flip-icon"></i>
+                                <div class="flip-cat">
+                                    Mobile &bull; Augmented Reality
+                                </div>
+                                <div class="flip-title">
+                                    Indoor AR Navigation
+                                </div>
+                                <div class="flip-hint">Hover to explore</div>
+                            </div>
+                            <div class="flip-back">
+                                <div>
+                                    <div class="flip-cat">
+                                        Mobile &bull; Augmented Reality
+                                    </div>
+                                    <div class="flip-title">
+                                        Indoor AR Navigation
+                                    </div>
+                                    <div class="flip-desc">
+                                        Location-aware Android indoor AR
+                                        navigation prototype using ARCore,
+                                        Google Cloud Anchors, spatial route
+                                        graphs, and pathfinding across mapped
+                                        rooms and doors.
+                                    </div>
+                                    <div class="flip-stack">
+                                        <span>Kotlin</span><span>Java</span
+                                        ><span>ARCore</span
+                                        ><span>Cloud Anchors</span
+                                        ><span>GLSL</span>
+                                    </div>
+                                </div>
+                                <div class="flip-actions">
+                                    <a
+                                        href="https://github.com/nnitheesh863-maker/AR-NAVIGATION"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-primary"
+                                        data-magnetic
+                                        ><i class="fab fa-github"></i> Source</a
                                     >
                                 </div>
                             </div>
@@ -1954,27 +3979,32 @@
                     <div class="timeline-item reveal">
                         <div class="timeline-dot"></div>
                         <div class="timeline-card">
-                            <div class="timeline-date">Recent</div>
-                            <div class="timeline-role">
-                                Web Development Intern
+                            <div class="timeline-date">
+                                Jun 2026 &ndash; Jul 2026
                             </div>
-                            <div class="timeline-org">Zaalima Development</div>
+                            <div class="timeline-role">
+                                Full Stack Web Development Intern
+                            </div>
+                            <div class="timeline-org">
+                                Prime Vector Private Limited
+                            </div>
                             <ul class="timeline-fts">
                                 <li>
                                     <i class="fas fa-circle"></i> Developed
-                                    responsive full-stack web applications
+                                    responsive, user-friendly web applications
+                                    using full-stack development technologies
                                 </li>
                                 <li>
-                                    <i class="fas fa-circle"></i> Improved UI
-                                    performance and system speed
+                                    <i class="fas fa-circle"></i> Contributed to
+                                    both frontend and backend development,
+                                    including API integration, to deliver
+                                    dynamic, scalable applications
                                 </li>
                                 <li>
-                                    <i class="fas fa-circle"></i> Collaborated
-                                    on feature development and debugging
-                                </li>
-                                <li>
-                                    <i class="fas fa-circle"></i> Gained
-                                    production-level project experience
+                                    <i class="fas fa-circle"></i> Strengthened
+                                    problem-solving, debugging, and teamwork
+                                    skills through hands-on production-level
+                                    project experience
                                 </li>
                             </ul>
                         </div>
@@ -1983,15 +4013,21 @@
                         <div class="timeline-dot"></div>
                         <div class="timeline-card">
                             <div class="timeline-date">
-                                Jan 2026 &ndash; Mar 2026
+                                Jun 2025 &ndash; Aug 2025
                             </div>
-                            <div class="timeline-role">Project Developer</div>
-                            <div class="timeline-org">Phish Guard Project</div>
+                            <div class="timeline-role">
+                                Full Stack Developer
+                            </div>
+                            <div class="timeline-org">
+                                AssetFlow &mdash; Enterprise Asset Management
+                                (Odoo Hackathon)
+                            </div>
                             <div class="timeline-desc">
-                                Led development of a phishing detection system,
-                                implementing security checks and improving
-                                detection accuracy through rigorous testing and
-                                iterative refinement.
+                                Built a full-stack asset management platform
+                                with JWT authentication, role-based dashboards
+                                (Admin, Manager, Employee), maintenance
+                                scheduling, approval workflows, and Recharts
+                                analytics.
                             </div>
                         </div>
                     </div>
@@ -2014,39 +4050,19 @@
                             <i class="fas fa-trophy"></i>
                         </div>
                         <div>
-                            <h4 class="ach-title">Hackathon Finalist</h4>
-                            <p class="ach-desc">2026</p>
+                            <h4 class="ach-title">Hackathon Finalist 2026</h4>
+                            <p class="ach-desc">National Hackathon Finalist</p>
                         </div>
                     </div>
                     <div class="ach-card">
                         <div class="ach-icon">
-                            <i class="fas fa-user-secret"></i>
+                            <i class="fas fa-medal"></i>
                         </div>
                         <div>
                             <h4 class="ach-title">
-                                Ethical Hacking Certification
+                                Odoo Hackathon Final Round
                             </h4>
-                            <p class="ach-desc">
-                                Security &amp; Penetration Testing
-                            </p>
-                        </div>
-                    </div>
-                    <div class="ach-card">
-                        <div class="ach-icon">
-                            <i class="fab fa-hackerrank"></i>
-                        </div>
-                        <div>
-                            <h4 class="ach-title">HackerRank Certified</h4>
-                            <p class="ach-desc">Java &amp; Problem Solving</p>
-                        </div>
-                    </div>
-                    <div class="ach-card">
-                        <div class="ach-icon">
-                            <i class="fas fa-chart-bar"></i>
-                        </div>
-                        <div>
-                            <h4 class="ach-title">Deloitte Data Analyst</h4>
-                            <p class="ach-desc">Professional Training</p>
+                            <p class="ach-desc">Participant &mdash; Gujarat</p>
                         </div>
                     </div>
                     <div class="ach-card">
@@ -2055,9 +4071,7 @@
                         </div>
                         <div>
                             <h4 class="ach-title">AIWS Startathon</h4>
-                            <p class="ach-desc">
-                                Innovation &amp; Entrepreneurship
-                            </p>
+                            <p class="ach-desc">Participant</p>
                         </div>
                     </div>
                     <div class="ach-card">
@@ -2067,6 +4081,26 @@
                         <div>
                             <h4 class="ach-title">Women's Startup Hackathon</h4>
                             <p class="ach-desc">Participant</p>
+                        </div>
+                    </div>
+                    <div class="ach-card">
+                        <div class="ach-icon">
+                            <i class="fab fa-hackerrank"></i>
+                        </div>
+                        <div>
+                            <h4 class="ach-title">HackerRank Certified</h4>
+                            <p class="ach-desc">
+                                Problem Solving &amp; Java (Basic)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="ach-card">
+                        <div class="ach-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div>
+                            <h4 class="ach-title">Deloitte Data Analyst</h4>
+                            <p class="ach-desc">Certification</p>
                         </div>
                     </div>
                     <div class="ach-card">
@@ -2096,15 +4130,34 @@
                             B.Sc Computer Science with Data Analytics
                         </h3>
                         <p class="edu-school">
-                            KPR College of Arts and Science, Coimbatore
+                            KPR College of Arts, Science and Research
                         </p>
-                        <p class="edu-year">2024 &ndash; 2027</p>
+                        <p class="edu-year">2024 &ndash; 2026</p>
                         <span class="edu-badge"
                             ><i
                                 class="fas fa-star"
                                 style="font-size: 0.55rem"
                             ></i>
-                            CGPA: 7.2</span
+                            CGPA: 7.4</span
+                        >
+                    </div>
+                    <div class="card edu-card">
+                        <div class="edu-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <h3 class="edu-degree">
+                            Higher Secondary Certificate (HSC)
+                        </h3>
+                        <p class="edu-school">
+                            Saratha Matric Hr Secondary School
+                        </p>
+                        <p class="edu-year">2022 &ndash; 2024</p>
+                        <span class="edu-badge"
+                            ><i
+                                class="fas fa-star"
+                                style="font-size: 0.55rem"
+                            ></i>
+                            Percentage: 89.67%</span
                         >
                     </div>
                 </div>
@@ -2550,6 +4603,20 @@
                                 </div>
                             </div></a
                         >
+                        <a
+                            href="Nitheesh_Kumar_S_Resume.pdf"
+                            download="Nitheesh_Kumar_S_Resume.pdf"
+                            class="contact-link"
+                            ><div class="contact-link-icon">
+                                <i class="fas fa-file-arrow-down"></i>
+                            </div>
+                            <div>
+                                <div class="contact-link-label">Resume (PDF)</div>
+                                <div class="contact-link-val">
+                                    Download Nitheesh Kumar S Resume
+                                </div>
+                            </div></a
+                        >
                     </div>
                     <div class="card contact-form reveal">
                         <form id="contactForm" onsubmit="return false;">
@@ -2623,6 +4690,13 @@
                     class="icon-btn"
                     ><i class="fab fa-linkedin-in"></i
                 ></a>
+                <a
+                    href="Nitheesh_Kumar_S_Resume.pdf"
+                    download="Nitheesh_Kumar_S_Resume.pdf"
+                    class="icon-btn"
+                    title="Download Resume"
+                    ><i class="fas fa-file-arrow-down"></i
+                ></a>
             </div>
             <p>
                 &copy; 2026 Nitheesh Kumar S &mdash; Crafted with precision
@@ -2632,6 +4706,177 @@
 
         <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
         <script>
+            // === CYBERSECURITY PRELOADER ===
+            (() => {
+                const preloader = document.getElementById("cyberPreloader");
+                const matrixCanvas = document.getElementById("cyberMatrix");
+                const titleEl = document.getElementById("cyberTitle");
+                const fillEl = document.getElementById("cyberFill");
+                const pctEl = document.getElementById("cyberPct");
+                const statusEl = document.getElementById("cyberStatusLabel");
+                const hexClockEl = document.getElementById("cyberHexClock");
+                const skipBtn = document.getElementById("cyberSkipBtn");
+                const logs = Array.from(
+                    document.querySelectorAll("#cyberTerminal .cyber-log"),
+                );
+
+                if (!preloader) return;
+
+                let dismissed = false;
+                let matrixRaf = null;
+                document.body.style.overflow = "hidden";
+
+                // Matrix cyber rain
+                if (matrixCanvas) {
+                    const mCtx = matrixCanvas.getContext("2d");
+                    const chars = "01ABCDEF#$%&*<>/{}[]";
+                    let cols = 0;
+                    let drops = [];
+                    const resizeMatrix = () => {
+                        matrixCanvas.width = window.innerWidth;
+                        matrixCanvas.height = window.innerHeight;
+                        cols = Math.max(1, Math.floor(matrixCanvas.width / 18));
+                        drops = Array.from({ length: cols }, () =>
+                            Math.floor(Math.random() * -20),
+                        );
+                    };
+                    resizeMatrix();
+                    window.addEventListener("resize", resizeMatrix);
+
+                    let lastFrame = 0;
+                    const drawMatrix = (now) => {
+                        if (dismissed) return;
+                        if (now - lastFrame > 45) {
+                            lastFrame = now;
+                            mCtx.fillStyle = "rgba(5, 6, 8, 0.16)";
+                            mCtx.fillRect(
+                                0,
+                                0,
+                                matrixCanvas.width,
+                                matrixCanvas.height,
+                            );
+                            mCtx.fillStyle = "#00ffa3";
+                            mCtx.font = "13px JetBrains Mono, monospace";
+                            for (let i = 0; i < drops.length; i++) {
+                                const ch =
+                                    chars[
+                                        Math.floor(Math.random() * chars.length)
+                                    ];
+                                mCtx.fillText(ch, i * 18, drops[i] * 18);
+                                if (
+                                    drops[i] * 18 > matrixCanvas.height &&
+                                    Math.random() > 0.96
+                                ) {
+                                    drops[i] = 0;
+                                }
+                                drops[i]++;
+                            }
+                        }
+                        matrixRaf = requestAnimationFrame(drawMatrix);
+                    };
+                    matrixRaf = requestAnimationFrame(drawMatrix);
+                }
+
+                // Cipher scramble reveal for "NITHEESH PORTFOLIO"
+                const targetText = "NITHEESH PORTFOLIO";
+                const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%@";
+                let scrambleTick = 0;
+                const scrambleTimer = setInterval(() => {
+                    if (dismissed) {
+                        clearInterval(scrambleTimer);
+                        return;
+                    }
+                    scrambleTick += 0.55;
+                    if (titleEl) {
+                        titleEl.textContent = targetText
+                            .split("")
+                            .map((ch, idx) => {
+                                if (ch === " ") return " ";
+                                if (idx < scrambleTick) return ch;
+                                return glyphs[
+                                    Math.floor(Math.random() * glyphs.length)
+                                ];
+                            })
+                            .join("");
+                    }
+                    if (scrambleTick >= targetText.length) {
+                        clearInterval(scrambleTimer);
+                        if (titleEl) titleEl.textContent = targetText;
+                    }
+                }, 40);
+
+                // Progress + staged boot log sequence
+                const stages = [
+                    { at: 10, logIdx: 0, label: "BOOTING AI & WEB KERNEL..." },
+                    {
+                        at: 38,
+                        logIdx: 1,
+                        label: "SCANNING REPOSITORY MODULES...",
+                    },
+                    {
+                        at: 70,
+                        logIdx: 2,
+                        label: "VERIFYING SECURITY PROTOCOLS...",
+                    },
+                    { at: 92, logIdx: 3, label: "ACCESS GRANTED // ENTERING" },
+                ];
+
+                let pct = 0;
+                const dismissPreloader = () => {
+                    if (dismissed) return;
+                    dismissed = true;
+                    clearInterval(progressTimer);
+                    clearInterval(scrambleTimer);
+                    if (matrixRaf) cancelAnimationFrame(matrixRaf);
+                    if (fillEl) fillEl.style.width = "100%";
+                    if (pctEl) pctEl.textContent = "100%";
+                    if (hexClockEl)
+                        hexClockEl.textContent = "AUTH: SHA-256 VERIFIED";
+                    preloader.classList.add("done");
+                    document.body.style.overflow = "";
+                };
+
+                const progressTimer = setInterval(() => {
+                    pct = Math.min(100, pct + 3);
+                    if (fillEl) fillEl.style.width = pct + "%";
+                    if (pctEl) pctEl.textContent = pct + "%";
+                    if (hexClockEl && pct < 100) {
+                        hexClockEl.textContent =
+                            "HASH: 0x" +
+                            Math.floor(Math.random() * 0xffffff)
+                                .toString(16)
+                                .toUpperCase()
+                                .padStart(6, "0");
+                    }
+                    stages.forEach((s) => {
+                        if (pct >= s.at) {
+                            if (logs[s.logIdx])
+                                logs[s.logIdx].classList.add("show");
+                            if (statusEl) statusEl.textContent = s.label;
+                        }
+                    });
+                    if (pct >= 100) {
+                        clearInterval(progressTimer);
+                        setTimeout(dismissPreloader, 350);
+                    }
+                }, 48);
+
+                if (skipBtn) {
+                    skipBtn.addEventListener("click", dismissPreloader);
+                }
+                document.addEventListener("keydown", (e) => {
+                    if (
+                        !dismissed &&
+                        (e.key === "Escape" || e.key === "Enter")
+                    ) {
+                        dismissPreloader();
+                    }
+                });
+
+                // Guaranteed failsafe so loading can never stall
+                setTimeout(dismissPreloader, 3200);
+            })();
+
             // === LENIS ===
             const lenis =
                 typeof Lenis !== "undefined"
@@ -2737,10 +4982,10 @@
             // === TYPING ===
             const typingEl = document.getElementById("typingRole");
             const roles = [
-                "Full Stack Developer",
-                "AI Engineer",
-                "Software Developer",
-                "Tech Innovator",
+                "AI & Full Stack Developer",
+                "LLM & RAG Engineer",
+                "Python & React Developer",
+                "Machine Learning Builder",
             ];
             let ri = 0,
                 ci = 0,
