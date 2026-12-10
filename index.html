@@ -1672,6 +1672,20 @@
                 overflow: hidden;
                 transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             }
+            .featured-project.agro {
+                background:
+                    linear-gradient(
+                        145deg,
+                        rgba(10, 18, 14, 0.9) 0%,
+                        rgba(10, 12, 14, 0.95) 100%
+                    ),
+                    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80")
+                        center/cover no-repeat;
+                border-color: rgba(34, 197, 94, 0.22);
+            }
+            .featured-project.agro:hover {
+                border-color: rgba(34, 197, 94, 0.42);
+            }
             .featured-project:hover {
                 border-color: rgba(255, 255, 255, 0.18);
                 box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
@@ -1714,6 +1728,18 @@
                 height: 6px;
                 border-radius: 50%;
                 background: #fbbf24;
+            }
+            .fp-badge.live {
+                background: rgba(34, 197, 94, 0.14);
+                color: #4ade80;
+                border-color: rgba(34, 197, 94, 0.38);
+            }
+            .fp-badge.live .dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #22c55e;
+                box-shadow: 0 0 8px #22c55e;
             }
             .fp-title {
                 font-size: clamp(1.75rem, 2.8vw, 2.5rem);
@@ -3576,6 +3602,150 @@
                     </div>
                 </div>
 
+                <!-- FLAGSHIP AI PROJECT 2: AGROVISION AI (CROP DISEASE) -->
+                <div class="featured-project agro reveal reveal-d2">
+                    <div class="fp-top">
+                        <div class="fp-badges">
+                            <span class="fp-badge"
+                                ><i class="fas fa-seedling"></i> Featured
+                                Project &bull; Computer Vision / Full
+                                Stack</span
+                            >
+                            <span class="fp-badge live"
+                                ><span class="dot"></span> Live on Vercel &amp;
+                                Render</span
+                            >
+                        </div>
+                    </div>
+                    <h3 class="fp-title">
+                        AgroVision AI &mdash; Crop Disease Detection System
+                    </h3>
+                    <div class="fp-subtitle">
+                        3D Botanical Bio-Twin, Spectral CNN Pathology &amp;
+                        NDVI Health Studio
+                    </div>
+                    <p class="fp-desc">
+                        Full-stack precision agriculture platform that turns
+                        leaf and aerial crop photos into instant pathology
+                        diagnostics, false-color TURBO NDVI vegetation vigor
+                        maps, AI lesion stress contours, and exportable
+                        agronomic PDF/CSV reports &mdash; deployed across Vercel,
+                        Render, and MongoDB Atlas.
+                    </p>
+
+                    <div class="fp-pillars">
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <h4>3D Crop Bio-Twin</h4>
+                            <p>
+                                60fps HTML5 3D botanical plant showcase with
+                                Bio-3D &amp; NDVI Thermal modes and laser scan
+                                UI.
+                            </p>
+                        </div>
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <h4>CNN &amp; Spectral Engine</h4>
+                            <p>
+                                MobileNetV2 CNN + OpenCV/NumPy Spectral
+                                Classifier across 6 crop pathology classes.
+                            </p>
+                        </div>
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-sliders"></i>
+                            </div>
+                            <h4>Before/After Spectral Lens</h4>
+                            <p>
+                                Interactive split-slider comparing Original RGB,
+                                TURBO NDVI heatmap, and lesion contours.
+                            </p>
+                        </div>
+                        <div class="fp-pillar">
+                            <div class="fp-pillar-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h4>RBAC Studio &amp; Reports</h4>
+                            <p>
+                                Role-based User &amp; Admin Command Center with
+                                user CRUD, scan audits, and PDF/CSV exports.
+                            </p>
+                        </div>
+                    </div>
+
+                    <ul class="fp-capabilities">
+                        <li>
+                            <i class="fas fa-check"></i> Two-stage diagnostic
+                            pipeline with MobileNetV2 CNN weights and
+                            memory-safe OpenCV spectral inference
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i> Computes mean/min/max
+                            NDVI, 20-bin chlorophyll histograms, and canopy
+                            vigor zones
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i> Role-based access
+                            control (User Diagnostic Studio &amp; Admin Command
+                            Center) with Bearer tokens
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i> Production cloud stack:
+                            React 18 + Vite (Vercel), Flask + Gunicorn (Render),
+                            MongoDB Atlas + SQLite fallback
+                        </li>
+                    </ul>
+
+                    <div class="fp-bottom">
+                        <div class="fp-stack">
+                            <span>React 18</span>
+                            <span>Vite</span>
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>OpenCV</span>
+                            <span>TensorFlow / CNN</span>
+                            <span>NumPy</span>
+                            <span>MongoDB Atlas</span>
+                            <span>ReportLab PDF</span>
+                            <span>Vercel</span>
+                            <span>Render</span>
+                            <span>Docker</span>
+                        </div>
+                        <div class="fp-actions">
+                            <a
+                                href="https://crop-disease-six.vercel.app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-primary"
+                                data-magnetic
+                                ><i class="fas fa-external-link-alt"></i> Live
+                                App</a
+                            >
+                            <a
+                                href="https://github.com/nnitheesh863-maker/crop-disease"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-secondary"
+                                data-magnetic
+                                ><i class="fab fa-github"></i> GitHub Repo</a
+                            >
+                            <a
+                                href="https://crop-disease-5e5a.onrender.com/api/health"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-secondary"
+                                data-magnetic
+                                ><i class="fas fa-heart-pulse"></i> API
+                                Health</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
                 <div class="flip-grid">
                     <!-- 1. AssetFlow -->
                     <div class="flip-card reveal reveal-d1">
@@ -3642,7 +3812,7 @@
                         </div>
                     </div>
 
-                    <!-- 2. Crop Disease Detection System -->
+                    <!-- 2. Eco Village 2D Simulation -->
                     <div class="flip-card reveal reveal-d2">
                         <div class="flip-card-inner">
                             <div
@@ -3658,44 +3828,58 @@
                                             center/cover;
                                 "
                             >
-                                <i class="fas fa-seedling flip-icon"></i>
-                                <div class="flip-cat">AI / ML &bull; Full Stack</div>
+                                <i class="fas fa-tree-city flip-icon"></i>
+                                <div class="flip-cat">
+                                    2D Game &bull; Interactive Sim
+                                </div>
                                 <div class="flip-title">
-                                    Crop Disease Detection System
+                                    Eco Village &mdash; Sustainability Sim
                                 </div>
                                 <div class="flip-hint">Hover to explore</div>
                             </div>
                             <div class="flip-back">
                                 <div>
                                     <div class="flip-cat">
-                                        Jan 2025 &ndash; Apr 2025 &bull; AI / ML
+                                        2D Simulation &bull; JavaScript
                                     </div>
                                     <div class="flip-title">
-                                        Crop Disease Detection System
+                                        Eco Village &mdash; 2D Sustainability
+                                        Sim
                                     </div>
                                     <div class="flip-desc">
-                                        AI-based crop disease detection using
-                                        TensorFlow CNN models (MobileNetV2),
-                                        NDVI vegetation index analysis, user
-                                        prediction history tracking, treatment
-                                        suggestions, and PDF reports.
+                                        Illustrated 2D sustainability simulation
+                                        game where players balance food, clean
+                                        water, renewable energy, biodiversity,
+                                        and community happiness across every
+                                        season.
                                     </div>
                                     <div class="flip-stack">
-                                        <span>Python</span
-                                        ><span>TensorFlow</span
-                                        ><span>CNN</span><span>React</span
-                                        ><span>Node.js</span
-                                        ><span>MongoDB</span>
+                                        <span>JavaScript</span
+                                        ><span>HTML5 Canvas</span
+                                        ><span>CSS3</span
+                                        ><span>Game Loop</span
+                                        ><span>Vercel</span>
                                     </div>
                                 </div>
                                 <div class="flip-actions">
                                     <a
-                                        href="https://github.com/nnitheesh863-maker/crop-disease"
+                                        href="https://github.com/nnitheesh863-maker/2D-Ecovillage-Game"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="btn btn-primary"
                                         data-magnetic
                                         ><i class="fab fa-github"></i> Source</a
+                                    >
+                                    <a
+                                        href="https://2d-ecovillage-game.vercel.app"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-secondary"
+                                        data-magnetic
+                                        ><i
+                                            class="fas fa-external-link-alt"
+                                        ></i>
+                                        Live</a
                                     >
                                 </div>
                             </div>
@@ -5789,6 +5973,7 @@
                 const dismissPreloader = () => {
                     if (dismissed) return;
                     dismissed = true;
+
                     clearInterval(progressTimer);
                     clearInterval(scrambleTimer);
                     if (matrixRaf) cancelAnimationFrame(matrixRaf);
