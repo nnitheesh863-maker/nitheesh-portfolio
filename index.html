@@ -10,6 +10,20 @@
             name="description"
             content="Portfolio of Nitheesh Kumar S &mdash; AI-focused Full Stack Developer building RAG platforms, ML systems, and scalable web applications"
         />
+        <link id="siteFavicon" rel="icon" type="image/jpeg" href="image.jpeg" />
+        <link rel="shortcut icon" type="image/jpeg" href="image.jpeg" />
+        <link rel="apple-touch-icon" href="image.jpeg" />
+        <meta
+            property="og:title"
+            content="Nitheesh Kumar S &mdash; AI &amp; Full Stack Developer"
+        />
+        <meta
+            property="og:description"
+            content="Portfolio of Nitheesh Kumar S &mdash; AI-focused Full Stack Developer building RAG platforms, ML systems, and scalable web applications"
+        />
+        <meta property="og:image" content="image.jpeg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="image.jpeg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -6433,6 +6447,47 @@
                                 m,
                         );
                 });
+
+            // === CIRCULAR TITLE FAVICON ===
+            (() => {
+                const fav = document.getElementById("siteFavicon");
+                if (!fav) return;
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const c = document.createElement("canvas");
+                        c.width = 64;
+                        c.height = 64;
+                        const cx = c.getContext("2d");
+                        cx.beginPath();
+                        cx.arc(32, 32, 30, 0, Math.PI * 2);
+                        cx.closePath();
+                        cx.clip();
+                        const s = Math.min(img.width, img.height);
+                        cx.drawImage(
+                            img,
+                            (img.width - s) / 2,
+                            (img.height - s) / 2,
+                            s,
+                            s,
+                            2,
+                            2,
+                            60,
+                            60,
+                        );
+                        cx.strokeStyle = "#00ffa3";
+                        cx.lineWidth = 3;
+                        cx.beginPath();
+                        cx.arc(32, 32, 30, 0, Math.PI * 2);
+                        cx.stroke();
+                        fav.href = c.toDataURL("image/png");
+                        fav.type = "image/png";
+                    } catch (_) {
+                        // Keep default image.jpeg favicon on file:// origins
+                    }
+                };
+                img.src = "image.jpeg";
+            })();
         </script>
     </body>
 </html>
